@@ -81,7 +81,9 @@ tr.lowr td{background:#FFF3EE}tr.lowr b{color:var(--red)}
 .mg-card.ok small{color:var(--ok)}
 @media (max-width:900px){.mg-grid{grid-template-columns:repeat(2,1fr)}}
 .hbtn.alert{background:#2A6FB0;color:#fff;border-color:#2A6FB0}.hbtn.warn{border-color:#C7781C;color:#9A5A10;background:#FFF6EA}
-.tgc{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff;line-height:1.7}.tgh{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.tgc{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff;line-height:1.7}.dwin{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}.dwin label{display:flex;flex-direction:column;font-size:13px;color:#7A6552;gap:2px;flex:1;min-width:150px}.dwin input{padding:8px 6px;font-size:14px}.cdst{flex-basis:100%;font-size:14px;font-weight:700}
+.tgm{font-size:15px;color:#7A6552;margin:2px 0 6px;line-height:1.5}
+.tgh{display:flex;gap:6px;align-items:center;margin-bottom:4px}
 .item:active{transform:scale(.97);background:var(--paper)}
 .item .nm{font-weight:700;font-size:17px;line-height:1.45}
 .item .pr{color:var(--dark);font-weight:700;font-size:18px}
@@ -166,7 +168,11 @@ details.help>.hint{margin-top:6px;padding:8px 12px;background:#fff;border-radius
 .rdyhead{cursor:pointer}.rdyhead .car{font-size:20px;color:var(--mid);transition:transform .15s}.rdybox.open .rdyhead .car{transform:rotate(90deg)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--brown);color:var(--cream);padding:14px 22px;border-radius:14px;font-weight:700;display:none;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 #printArea{display:none}
-@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block;position:absolute;left:0;top:0;width:100%}#printArea img{width:100%;display:block}}
+.cusrc{font-size:13px;color:#8C6A5A;margin-top:6px}.cusrc.ok{color:var(--ok)}
+.impbox{background:#F5F0E5;border-radius:12px;padding:10px 12px;margin:6px 0 10px}.imps{display:grid;gap:8px;margin:8px 0}.imps .ir{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}.imps .ir b{font-size:16px}.imps .bad{color:var(--dred);font-size:13px}.imps .ok{color:var(--ok)}
+.cin input{font-size:26px;font-weight:700;text-align:right;width:100%;cursor:pointer}.cin input.act{border-color:#B81F15;box-shadow:0 0 0 3px rgba(184,31,21,.15)}.quick.usd button{background:#EAF3EA;color:#1F5A2A}
+.qcur{display:flex;gap:8px;margin:8px 0}.qcur button{flex:1;padding:12px;border-radius:12px;border:2px solid #D9CBB3;background:#fff;font:700 17px KP,sans-serif;color:#3A2A20;cursor:pointer}.qcur button.on{border-color:#B81F15;background:#B81F15;color:#fff}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block;position:absolute;left:0;top:0;width:100%}#printArea img{width:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}}
 @media (max-width:1280px){header .title{display:none}header{gap:6px}header .hbtn{padding:8px 10px;font-size:14px}header .pill{font-size:12px;padding:5px 9px}}
 @media (max-width:900px){main{grid-template-columns:1fr}#right{border-left:0;border-top:1.5px solid var(--line);max-height:46vh}header .title{display:none}}
 .rdybox{border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:12px 14px;margin:10px 0 4px}.rdy{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}.rdy:last-child{border:0}.rdy>div{flex:1}.rdy small{display:block;color:var(--mid);font-size:13px}.rdy.ok b{font-weight:400;color:var(--mid)}
@@ -230,9 +236,10 @@ table.pl td{font-size:16px}tr.plb td{font-weight:700;border-top:2px solid var(--
   <h2>បង់សាច់ប្រាក់</h2>
   <div class="money"><span>ត្រូវបង់</span><b id="cDue"></b></div>
   <div class="money" style="font-size:15px;color:var(--mid)"><span></span><span id="cDueUsd"></span></div>
-  <div class="lbl" style="margin-top:6px">ភ្ញៀវឱ្យ (៛)</div>
-  <input id="cRecv" inputmode="none" readonly style="font-size:26px;font-weight:700;text-align:right">
+  <div class="grid2 cin" style="margin-top:6px"><div><div class="lbl">ភ្ញៀវឱ្យ ៛ (រៀល)</div><input id="cRecv" inputmode="none" readonly onclick="cAct('r')" placeholder="0"></div><div><div class="lbl">ភ្ញៀវឱ្យ $ (ដុល្លារ)</div><input id="cRecvU" inputmode="none" readonly onclick="cAct('u')" placeholder="$0"></div></div>
+  <div class="hint" id="cEq" style="text-align:right;min-height:18px"></div>
   <div class="quick" style="margin-top:10px" id="cQuick"></div>
+  <div class="quick usd" style="margin-top:6px" id="cQuickU"></div>
   <div class="keys" id="cKeys"></div>
   <div class="change" id="cChange"><div class="money"><span>អាប់</span><b id="cChg">0៛</b></div><div class="hint" id="cChgUsd"></div></div>
   <div class="acts"><button class="btn ghost" onclick="closeM('mCash')">បោះបង់</button><button class="btn red" id="cOk" onclick="payCash()">បង់រួច ✓</button></div>
@@ -241,6 +248,7 @@ table.pl td{font-size:16px}tr.plb td{font-weight:700;border-top:2px solid var(--
 <div class="modal" id="mQr"><div class="card">
   <h2>បង់តាម KHQR</h2>
   <div class="money"><span>ត្រូវបង់</span><b id="qDue"></b></div>
+  <div id="qCurSw" class="qcur" style="display:none"><button type="button" id="qCurK" onclick="qSetCur('KHR')">៛ ប្រាក់រៀល</button><button type="button" id="qCurU" onclick="qSetCur('USD')">$ ប្រាក់ដុល្លារ</button></div>
   <div id="qDyn" style="display:none"><canvas id="qCv" width="300" height="300"></canvas><img id="qImg" alt="" style="display:none;width:300px;max-width:100%;border-radius:10px;background:#fff"><div class="qinfo" id="qInfo"></div></div>
   <p class="hint" id="qHint">ឱ្យភ្ញៀវស្កេន KHQR នៅលើតុ។ ពិនិត្យសារប្រាក់ចូល (ABA / Bakong) ឱ្យឃើញចំនួនត្រឹមត្រូវ មុនចុច «ប្រាក់ចូលហើយ»។</p>
   <div class="acts"><button class="btn ghost" onclick="closeM('mQr')">បោះបង់</button><button class="btn dark" onclick="payQr()">ប្រាក់ចូលហើយ ✓</button></div>
@@ -278,14 +286,14 @@ table.pl td{font-size:16px}tr.plb td{font-weight:700;border-top:2px solid var(--
   <div style="display:flex;gap:8px;margin-top:6px"><button class="sbtn" onclick="adAdd()">＋ បន្ថែម</button><button class="sbtn" onclick="adSave()">✓ រក្សាទុកមុខបន្ថែម</button></div>
   <div class="lbl" style="margin:16px 0 6px">២. ម៉ាស៊ីនបោះពុម្ព</div>
   <div class="grid2">
-    <div class="field"><label>វិធីបោះពុម្ព</label><select id="sPm"><option value="browser">Browser Print (គ្រប់ឧបករណ៍ · iPad · USB)</option><option value="bluetooth">Bluetooth ផ្ទាល់ (Android Chrome · BLE)</option><option value="rawbt">RawBT App (Android · Bluetooth/USB/Wi-Fi)</option></select></div>
+    <div class="field"><label>🧾 ម៉ាស៊ីន Receipt (ម៉ាស៊ីនទី ១) · វិធីភ្ជាប់</label><select id="sPm"><option value="browser">Browser Print (គ្រប់ឧបករណ៍ · iPad · USB)</option><option value="bluetooth">Bluetooth ផ្ទាល់ (Android Chrome · BLE)</option><option value="rawbt">RawBT App (Android · Bluetooth/USB/Wi-Fi)</option></select></div>
     <div class="field"><label>ទំហំក្រដាស</label><select id="sPaper"><option value="58">58 mm</option><option value="80">80 mm</option></select></div>
   </div>
   <div class="grid2"><div class="field"><label>បោះពុម្ពស្វ័យប្រវត្តិ ពេលបង់រួច</label><select id="sAuto"><option value="1">បាទ/ចាស</option><option value="0">ទេ</option></select></div><div class="field"><label>ចំនួន Receipt ក្នុងមួយកម្មង់</label><select id="sCopies"><option value="1">១</option><option value="2">២ (ភ្ញៀវ + អ្នកធ្វើ)</option></select></div></div>
   <div class="grid2"><div class="field"><label>🏷 ស្ទីគ័របិទកែវ (១ សន្លឹក / ១ កែវ)</label><select id="sLbOn"><option value="0">បិទ</option><option value="1">បើក · បោះពុម្ពតាម Receipt</option></select></div><div class="field"><label>ទំហំស្ទីគ័រ</label><select id="sLbSize"><option value="roll">ក្រដាសរមូរ Receipt (58/80mm)</option><option value="40x30">Label 40×30mm</option><option value="50x30">Label 50×30mm</option><option value="60x40">Label 60×40mm</option></select></div></div>
   <div class="grid2"><div class="field"><label>🧾 Receipt ភ្ញៀវ</label><select id="sRcMode"><option value="always">បោះពុម្ពជានិច្ច</option><option value="ask">ពេលភ្ញៀវសុំ (ប៊ូតុង 🖨 ១៥ វិនាទី)</option><option value="none">មិនបោះពុម្ព (ស្ទីគ័រប៉ុណ្ណោះ)</option></select></div><div class="field"><label>QR Telegram លើស្ទីគ័រ</label><select id="sLbQr"><option value="1">បង្ហាញ (កម្មង់មុន · សន្សំត្រា)</option><option value="0">លាក់</option></select></div></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button class="sbtn" onclick="saveSettings().then(testLabel)">🏷 សាកល្បងស្ទីគ័រ</button><span class="cap" style="align-self:center">លេខកម្មង់ · កែវទី ១/៣ · ភេសជ្ជៈ · ទំហំ · ស្ករ · ទឹកកក · មុខបន្ថែម · ម៉ោង</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sbtn" onclick="saveSettings().then(btConnect)">🔗 ភ្ជាប់ Bluetooth</button><button class="sbtn" onclick="saveSettings().then(testPrint)">🖨 សាកល្បងបោះពុម្ព</button><span class="hint" id="btState"></span></div>
+  <div class="grid2"><div class="field"><label>🏷 ម៉ាស៊ីនស្ទីគ័រ (ម៉ាស៊ីនទី ២)</label><select id="sLbPrn"><option value="same">ម៉ាស៊ីនតែមួយជាមួយ Receipt</option><option value="bluetooth">ម៉ាស៊ីនទី ២ · Bluetooth ផ្ទាល់ (ណែនាំ)</option><option value="rawbt">ម៉ាស៊ីនទី ២ · RawBT App</option><option value="browser">ម៉ាស៊ីនទី ២ · Browser Print</option></select></div><div class="field"><label>ភាសាម៉ាស៊ីនស្ទីគ័រ</label><select id="sLbLang"><option value="escpos">ESC/POS (ម៉ាស៊ីន Receipt · Xprinter ភាគច្រើន)</option><option value="tspl">TSPL (ម៉ាស៊ីន Label · XP-365B · TSC · Gprinter)</option><option value="tspli">TSPL · បើស្ទីគ័រចេញពណ៌ខ្មៅបញ្ច្រាស</option></select></div></div><div class="grid2"><div class="field"><label>ភាពដិតអក្សរ (Receipt + ស្ទីគ័រ)</label><select id="sPrDark"><option value="1">ដិត · ច្បាស់ (ណែនាំ)</option><option value="2">ដិតខ្លាំង · ម៉ាស៊ីនបោះពុម្ពស្រាល</option><option value="0">ធម្មតា</option></select></div><div class="field"><label>&nbsp;</label><div class="hint" style="margin:0">💡 Receipt និងស្ទីគ័រ ចេញព្រមគ្នាពេលបង់រួច · ស្ទីគ័រ ១ សន្លឹក / ១ កែវ (៣ កែវ = ៣ សន្លឹក)</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button class="sbtn" onclick="saveSettings().then(testLabel)">🏷 សាកល្បងស្ទីគ័រ</button><button class="sbtn" onclick="saveSettings().then(testBoth)">🧾+🏷 សាកល្បងទាំងពីរ</button><span class="cap" style="align-self:center">លេខកម្មង់ · កែវទី ១/៣ · ភេសជ្ជៈ · ទំហំ · ស្ករ · ទឹកកក · មុខបន្ថែម · ម៉ោង</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="sbtn" onclick="saveSettings().then(()=>btConnect('r'))">🔗 ភ្ជាប់ Bluetooth · Receipt</button><button class="sbtn" id="btL" onclick="saveSettings().then(()=>btConnect('l'))">🔗 ភ្ជាប់ Bluetooth · ស្ទីគ័រ</button><button class="sbtn" onclick="saveSettings().then(testPrint)">🖨 សាកល្បង Receipt</button><span class="hint" id="btState"></span><span class="hint" id="btState2"></span></div>
   <div class="lbl" style="margin:16px 0 6px">៣. ព័ត៌មានហាង និងលុយ</div>
   <div class="field" style="background:#F5F0E5;border-radius:10px;padding:10px 12px"><label>📍 ព័ត៌មានហាង (បង្ហាញក្នុង Bot «📍 ទីតាំង · ម៉ោងបើក» និងលើវិក្កយបត្រ)</label>
   <div class="grid2"><div class="field"><label>អាសយដ្ឋាន</label><input id="sAddr" placeholder="ផ្ទះ ១២ ផ្លូវ ៣៧១ សង្កាត់… ភ្នំពេញ" onchange="shopFill()"></div><div class="field"><label>ម៉ោងបើក</label><input id="sHours" placeholder="រៀងរាល់ថ្ងៃ · 6:30 ព្រឹក – 8:00 យប់"></div></div>
@@ -303,15 +311,20 @@ table.pl td{font-size:16px}tr.plb td{font-weight:700;border-top:2px solid var(--
   <div class="grid2"><div class="field"><label>បញ្ចុះតាមម៉ោង</label><select id="sPromoOn"><option value="0">បិទ</option><option value="1">បើក</option></select></div><div class="field"><label>ពីម៉ោង – ដល់ម៉ោង</label><div style="display:flex;gap:6px"><input type="time" id="sPromoFrom"><input type="time" id="sPromoTo"></div></div></div>
   <div class="grid2"><div class="field"><label>ចំនួនបញ្ចុះ</label><input id="sPromoAmt" inputmode="numeric" placeholder="500"></div><div class="field"><label>ប្រភេទ</label><select id="sPromoType"><option value="cup">៛ ក្នុងមួយកែវ</option><option value="pct">% នៃតម្លៃ</option></select></div></div>
   <div class="lbl" style="margin:16px 0 6px">៣ខ+. បញ្ចុះតាមប្រភពកម្មង់ (Telegram / មកហាងផ្ទាល់)</div>
-  <div class="grid2"><div class="field"><label>📱 បញ្ចុះ Telegram</label><div style="display:flex;gap:6px"><select id="sCdTOn" style="flex:0 0 92px"><option value="0">បិទ</option><option value="1">បើក</option></select><input id="sCdTAmt" inputmode="numeric" placeholder="10"><select id="sCdTType"><option value="pct">%</option><option value="cup">៛ / កែវ</option><option value="order">៛ / កម្មង់</option></select></div></div>
-  <div class="field"><label>🚶 បញ្ចុះមកហាងផ្ទាល់</label><div style="display:flex;gap:6px"><select id="sCdWOn" style="flex:0 0 92px"><option value="0">បិទ</option><option value="1">បើក</option></select><input id="sCdWAmt" inputmode="numeric" placeholder="500"><select id="sCdWType"><option value="pct">%</option><option value="cup">៛ / កែវ</option><option value="order">៛ / កម្មង់</option></select></div></div></div>
-  <div class="hint" style="margin:-4px 0 6px">Telegram ៖ ភ្ញៀវឃើញការបញ្ចុះក្នុងម៉ឺនុយរូបភាព និង Bot (ក្រោយ Sync)។ មិនបូកជាមួយបញ្ចុះតាមម៉ោង — យកមួយដែលច្រើនជាង។ កែវឥតគិតថ្លៃសមាជិកនៅតែប្រើបាន។</div>
+  <div class="grid2"><div class="field"><label>📱 បញ្ចុះ Telegram</label><div style="display:flex;gap:6px"><select id="sCdTOn" style="flex:0 0 92px"><option value="0">បិទ</option><option value="1">បើក</option></select><input id="sCdTAmt" inputmode="numeric" placeholder="10"><select id="sCdTType"><option value="pct">%</option><option value="cup">៛ / កែវ</option><option value="order">៛ / កម្មង់</option></select></div><div class="dwin"><label>ចាប់ពី<input type="datetime-local" id="sCdTFrom"></label><label>ដល់<input type="datetime-local" id="sCdTTo"></label><span id="cdTSt" class="cdst"></span></div></div>
+  <div class="field"><label>🚶 បញ្ចុះមកហាងផ្ទាល់</label><div style="display:flex;gap:6px"><select id="sCdWOn" style="flex:0 0 92px"><option value="0">បិទ</option><option value="1">បើក</option></select><input id="sCdWAmt" inputmode="numeric" placeholder="500"><select id="sCdWType"><option value="pct">%</option><option value="cup">៛ / កែវ</option><option value="order">៛ / កម្មង់</option></select></div><div class="dwin"><label>ចាប់ពី<input type="datetime-local" id="sCdWFrom"></label><label>ដល់<input type="datetime-local" id="sCdWTo"></label><span id="cdWSt" class="cdst"></span></div></div></div>
+  <div class="hint" style="margin:-4px 0 6px">⏱ «ចាប់ពី / ដល់» ទុកទទេ = គ្មានកំណត់ពេល · ដល់ពេល ប្រព័ន្ធបើក/បិទការបញ្ចុះដោយខ្លួនឯង (ទាំង Tablet និង Telegram)។ Telegram ៖ ភ្ញៀវឃើញការបញ្ចុះក្នុងម៉ឺនុយរូបភាព និង Bot (ក្រោយ Sync)។ មិនបូកជាមួយបញ្ចុះតាមម៉ោង — យកមួយដែលច្រើនជាង។ កែវឥតគិតថ្លៃសមាជិកនៅតែប្រើបាន។</div>
   <div class="lbl" style="margin:16px 0 6px">៣គ. KHQR មានចំនួនលុយ (Bakong)</div>
   <div class="grid2"><div class="field"><label>បង្ហាញ QR មានចំនួនលុយ</label><select id="sKqOn"><option value="0">បិទ (ប្រើ QR នៅលើតុ)</option><option value="1">បើក</option></select></div><div class="field"><label>Bakong ID (ឧ. hangkafe@aclb)</label><input id="sKqId" placeholder="name@bank" autocapitalize="off"></div></div>
   <div class="field" style="background:#F5F0E5;border-radius:10px;padding:10px 12px"><label>QR ធនាគាររបស់ហាង (ABA · ACLEDA · Wing …) — ល្អជាង Bakong ID</label>
   <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><label class="btn ghost" style="margin:0;cursor:pointer">📷 បញ្ចូលរូប QR<input type="file" accept="image/*" id="sKqFile" style="display:none" onchange="kqImport(this)"></label><button class="btn ghost" type="button" onclick="kqClear()">លុប</button></div>
   <textarea id="sKqRaw" class="notr" rows="2" placeholder="ឬបិទភ្ជាប់អក្សរ QR (00020101…)" style="width:100%;margin-top:6px;font-size:12px;font-family:monospace" oninput="kqStatus()"></textarea>
-  <div id="kqStat" style="font-size:13px;margin-top:4px"></div></div>
+  <div id="kqStat" style="font-size:13px;margin-top:4px"></div>
+  <label style="margin-top:10px;display:block">QR គណនីទី ២ · រូបិយប័ណ្ណផ្សេង (ឧ. ABA ដុល្លារ $) — មិនចាំបាច់</label>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><label class="btn ghost" style="margin:0;cursor:pointer">📷 បញ្ចូលរូប QR ទី ២<input type="file" accept="image/*" style="display:none" onchange="kqImport2(this)"></label><button class="btn ghost" type="button" onclick="$('sKqRaw2').value='';kqStatus()">លុប</button></div>
+  <textarea id="sKqRaw2" class="notr" rows="2" placeholder="អក្សរ QR គណនីទី ២ (00020101…)" style="width:100%;margin-top:6px;font-size:12px;font-family:monospace" oninput="kqStatus()"></textarea>
+  <div id="kqStat2" style="font-size:13px;margin-top:4px"></div>
+  <div class="hint">មាន QR ទាំងពីរ (៛ និង $) → ពេលគិតលុយ មានប៊ូតុង «៛ ប្រាក់រៀល / $ ប្រាក់ដុល្លារ» ឱ្យភ្ញៀវជ្រើស។ មាន QR តែមួយ → ភ្ញៀវប្រើគណនី $ ឬ ៛ ក៏ស្កេនបាន (ធនាគារប្តូរប្រាក់ឱ្យស្វ័យប្រវត្តិ)។</div></div>
   <div class="grid2"><div class="field"><label>ឈ្មោះហាង (អក្សរឡាតាំង)</label><input id="sKqName" placeholder="HANG KAFE" maxlength="25"></div><div class="field"><label>រូបិយប័ណ្ណ · ទីក្រុង</label><div style="display:flex;gap:6px"><select id="sKqCur" style="width:110px"><option value="KHR">៛ KHR</option><option value="USD">$ USD</option></select><input id="sKqCity" placeholder="Phnom Penh" maxlength="15"></div></div></div>
   <div class="hint">Bakong ID មើលក្នុង app Bakong ឬ app ធនាគារ (KHQR → Bakong ID)។ សាកស្កេន ១០០៛ មុនប្រើ។ នៅតែត្រូវពិនិត្យសារប្រាក់ចូលមុនចុច «ប្រាក់ចូលហើយ»។</div>
   <div class="lbl" style="margin:16px 0 6px">៣ឃ. ជួរកម្មង់ · អេក្រង់លេខកម្មង់សម្រាប់ភ្ញៀវ</div>
@@ -321,8 +334,11 @@ table.pl td{font-size:16px}tr.plb td{font-weight:700;border-top:2px solid var(--
   <div class="grid2"><div class="field"><label>ល្បឿននិយាយ</label><select id="sVoiceRate"><option value="0.8">យឺត · ទន់ភ្លន់</option><option value="0.9">ធម្មតា</option><option value="1">លឿនបន្តិច</option></select></div><div class="field"><label>ហៅម្តងៗ</label><select id="sVoiceRep"><option value="1">១ ដង</option><option value="2">២ ដង</option></select></div></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="sbtn" onclick="saveSettings().then(()=>speakCall('#007'))">🔊 សាកហៅ #007</button><button class="sbtn" onclick="saveSettings().then(()=>speakCall('TG-003'))">🔊 សាកហៅ TG-003</button><span id="voiceStat" class="hint"></span></div>
   <div class="lbl" style="margin:16px 0 6px">៤. ទិន្នន័យក្នុងថេប្លេត</div>
+  <div class="impbox"><b>📥 Import ពី Excel</b> · ស្តុក · រូបមន្ត · សមាជិក · អ្នកផ្គត់ផ្គង់<div class="hint">១) ទាញឯកសារ Excel (មានទិន្នន័យបច្ចុប្បន្នស្រាប់) → ២) កែ ឬបន្ថែមជួរ → ៣) Import វិញ · មើលសង្ខេបមុនរក្សាទុក</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="sbtn" onclick="impTemplate()">⬇ ទាញឯកសារ Excel</button><label class="sbtn" style="cursor:pointer">⬆ Import ពី Excel<input type="file" accept=".xlsx" style="display:none" onchange="impPick(this)"></label></div></div>
   <div class="hint" id="stInfo"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="sbtn" onclick="exportBackup()">⬇ Export បម្រុងទុក (.json)</button><label class="sbtn" style="cursor:pointer">⬆ Import បម្រុងទុក<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label></div>
+  <div class="hint" id="driveInfo" style="margin-top:4px"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="sbtn" id="bDrive" onclick="driveBackup(true)">☁️ Backup ទៅ Google Drive ឥឡូវ</button><button class="sbtn" onclick="exportBackup()">⬇ Export បម្រុងទុក (.json)</button><label class="sbtn" style="cursor:pointer">⬆ Import បម្រុងទុក<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label></div>
   <div class="acts" style="margin-top:16px"><button class="btn red" onclick="saveSettings().then(()=>{toast('រក្សាទុករួច');closeM('mSet')})">រក្សាទុក</button></div>
 </div></div>
 
@@ -334,6 +350,11 @@ table.pl td{font-size:16px}tr.plb td{font-weight:700;border-top:2px solid var(--
   <div class="sum" id="rSum"></div>
   <div class="grid2"><div><div class="lbl">មុខលក់ដាច់</div><table><tbody id="rTop"></tbody></table></div>
   <div><div class="lbl">តាមម៉ោង</div><table><tbody id="rHour"></tbody></table><div class="lbl" style="margin-top:10px">តាមថ្ងៃ</div><table><tbody id="rDay"></tbody></table></div></div>
+</div></div>
+<div class="modal" id="mImp"><div class="card">
+  <h2>📥 Import ពី Excel · ពិនិត្យមុនរក្សាទុក</h2>
+  <div id="impSum" class="imps"></div>
+  <div class="acts"><button class="btn ghost" onclick="closeM('mImp')">បោះបង់</button><button class="btn red" id="impOk" onclick="impApply()">✓ Import</button></div>
 </div></div>
 <div class="modal" id="mCust"><div class="card">
   <h2>សមាជិក · សន្សំត្រា</h2>
@@ -446,6 +467,13 @@ const usd=n=>'$'+(n/(+S.rate||4100)).toFixed(2);
 const pad=(n,l=2)=>String(n).padStart(l,'0');
 function today(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function nowTime(d=new Date()){return pad(d.getHours())+':'+pad(d.getMinutes())}
+/* ម៉ោង ១២ (បង្ហាញ) · ទិន្នន័យនៅតែ 24h */
+function t12(hm){const m=/^(\d{1,2}):(\d{2})/.exec(String(hm??''));if(!m)return String(hm??'');const h=+m[1]%24;return((h%12)||12)+':'+m[2]+(h<12?' AM':' PM')}
+function hmOf(v){v=String(v??'').trim();if(!v||v==='now')return v;let m=/^(\d{1,2}):(\d{2})$/.exec(v);if(m)return pad(+m[1])+':'+m[2];const d=new Date(v);if(!isNaN(d)&&d.getFullYear()>1950)return nowTime(d);m=/(\d{1,2}):(\d{2})/.exec(v);return m?pad(+m[1])+':'+m[2]:v}
+function dateOf(v){v=String(v??'').trim();if(/^\d{4}-\d{2}-\d{2}$/.test(v))return v;const d=new Date(v);return !isNaN(d)&&d.getFullYear()>1950?today(d):today()}
+function dmy(v){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||''));return m?m[3]+'/'+m[2]+'/'+m[1]:String(v||'')}
+function dtStr(ts){const d=new Date(ts);return isNaN(d)?'':dmy(today(d))+' '+t12(nowTime(d))}
+function tgNorm(o){if(!o)return o;o.time=hmOf(o.time);o.date=dateOf(o.date);o.pickup=!o.pickup||o.pickup==='now'?'now':hmOf(o.pickup);return o}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function toast(t,ms=2200){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms)}
 function openM(id){$(id).classList.add('on')} function closeM(id){$(id).classList.remove('on');if(id!=='mMgr'&&id!=='mPin'&&$('mMgr')&&$('mMgr').classList.contains('on'))drawMgr()}
@@ -524,27 +552,33 @@ function renderCart(){
 }
 
 /* ---------- payment ---------- */
-let RECV='';
+let RECV='',RECVU='',CACT='r',PAYCASH=null;
+const RATE=()=>+S.rate||4100;
+function cAct(a){CACT=a;$('cRecv').classList.toggle('act',a==='r');$('cRecvU').classList.toggle('act',a==='u')}
+function cUsd(v){if(v==='c'){RECV='';RECVU=''}else{RECVU=String((+RECVU||0)+v)}cAct('u');drawRecv()}
 function openCash(){
-  const t=cartTotal(); RECV='';
+  const t=cartTotal(); RECV='';RECVU='';cAct('r');
   $('cDue').textContent=fmt(t); $('cDueUsd').textContent=usd(t);
   const q=[t,...[5000,10000,20000,50000,100000].filter(v=>v>t)].slice(0,5);
-  $('cQuick').innerHTML=q.map((v,i)=>`<button onclick="RECV='${v}';drawRecv()">${i===0?'គ្រប់ចំនួន':fmt(v)}</button>`).join('')+`<button onclick="RECV=String(Math.round((+S.rate||4100)*${Math.ceil(t/(+S.rate||4100))}));drawRecv()">$${Math.ceil(t/(+S.rate||4100))}</button>`;
+  $('cQuick').innerHTML=q.map((v,i)=>`<button onclick="RECV='${v}';RECVU='';cAct('r');drawRecv()">${i===0?'គ្រប់ចំនួន':fmt(v)}</button>`).join('');
+  $('cQuickU').innerHTML=[1,5,10,20].map(v=>`<button onclick="cUsd(${v})">+ $${v}</button>`).join('')+`<button onclick="RECV='';RECVU='${Math.ceil(t/RATE())}';cAct('u');drawRecv()">$${Math.ceil(t/RATE())} ដុល្លារសុទ្ធ</button><button onclick="cUsd('c')">✕ សម្អាត</button>`;
   $('cKeys').innerHTML=['1','2','3','4','5','6','7','8','9','000','0','⌫'].map(k=>`<button onclick="key('${k}')">${k}</button>`).join('');
   drawRecv(); openM('mCash');
 }
-function key(k){if(k==='⌫')RECV=RECV.slice(0,-1);else if(RECV.length<9)RECV+=k;RECV=RECV.replace(/^0+(?=\d)/,'');drawRecv()}
+function key(k){if(CACT==='u'){if(k==='⌫')RECVU=RECVU.slice(0,-1);else if(RECVU.length<4&&k!=='000')RECVU+=k;RECVU=RECVU.replace(/^0+(?=\d)/,'')}else{if(k==='⌫')RECV=RECV.slice(0,-1);else if(RECV.length<9)RECV+=k;RECV=RECV.replace(/^0+(?=\d)/,'')}drawRecv()}
 function drawRecv(){
-  const t=cartTotal(),r=+RECV||0,c=r-t;
-  $('cRecv').value=r?r.toLocaleString('en-US'):'';
+  const t=cartTotal(),r0=+RECV||0,u=+RECVU||0,r=r0+Math.round(u*RATE()),c=r-t;
+  $('cRecv').value=r0?r0.toLocaleString('en-US'):'';$('cRecvU').value=u?'$'+u:'';
+  $('cEq').textContent=u?`ភ្ញៀវឱ្យសរុប = ${fmt(r)} (អត្រា $1 = ${fmt(RATE())})`:'';
   $('cChg').textContent=r?fmt(c):'—';
   $('cChgUsd').textContent=r&&c<0?'នៅខ្វះ '+fmt(-c):'';
   $('cChange').className='change '+(r?(c<0?'neg':'pos'):'');
   $('cOk').disabled=!!r&&c<0;
 }
-function payCash(){const t=cartTotal(),r=+RECV||t;closeM('mCash');finishOrder('cash',r,r-t)}
-function openQr(){$('qDue').textContent=fmt(cartTotal())+' ('+usd(cartTotal())+')';khqrShow(cartTotal());openM('mQr')}
-function payQr(){closeM('mQr');finishOrder('khqr',cartTotal(),0)}
+function payCash(){const t=cartTotal(),u=+RECVU||0,r0=(+RECV||0)||(u?0:t),r=r0+Math.round(u*RATE());closeM('mCash');PAYCASH={r:r0,u};finishOrder('cash',r,r-t)}
+function openQr(){QCUR='KHR';$('qDue').textContent=fmt(cartTotal())+' ('+usd(cartTotal())+')';khqrShow(cartTotal());openM('mQr')}
+let PAYCUR='';
+function payQr(){closeM('mQr');PAYCUR=$('qDyn').style.display!=='none'?QCUR:'';finishOrder('khqr',cartTotal(),0)}
 
 function oCh(o){return o.src==='telegram'||o.tg?'tg':'walk'}
 function oCode(o){if(o.code)return o.code;return oCh(o)==='tg'?String(o.tg||'TG'):'#'+pad(o.no,3)}
@@ -557,7 +591,7 @@ async function finishOrder(method,received,change){
   const o={id:date.replace(/-/g,'')+'-'+(S.dev||'T1')+'-'+pad(no,3)+'-'+INST,no,date,time:nowTime(d),hour:d.getHours(),dev:S.dev||'T1',ts:d.toISOString(),code,ch:CART_TG?'tg':'walk',
     items:CART.map(l=>({id:l.id,name:l.name,price:l.price,qty:l.qty,sugar:l.sugar,ice:l.ice,size:l.size||'',k:l.k||1,adds:l.adds||[],note:l.note||''})),
     qty:CART.reduce((a,l)=>a+l.qty,0),total:cartTotal(),method,received,change,status:'paid',synced:0,updatedAt:Date.now(),
-    sub:cartSub(),discount:cartDisc(),free:!!freeDisc(),promo:bestDisc().k==='hh'?bestDisc().a:0,chd:bestDisc().k==='ch'?bestDisc().a:0,staff:(SHIFT&&SHIFT.staff)||'',cust:CART_CUST||'',custName:CART_CUST&&CUST[CART_CUST]?CUST[CART_CUST].name:'',loyN:LOYN(),src:CART_TG?'telegram':'pos',tg:CART_TG?CART_TG.id:'',tgName:CART_TG?CART_TG.name:''};
+    sub:cartSub(),discount:cartDisc(),free:!!freeDisc(),promo:bestDisc().k==='hh'?bestDisc().a:0,chd:bestDisc().k==='ch'?bestDisc().a:0,staff:(SHIFT&&SHIFT.staff)||'',cust:CART_CUST||'',custName:CART_CUST&&CUST[CART_CUST]?CUST[CART_CUST].name:'',loyN:LOYN(),src:CART_TG?'telegram':'pos',tg:CART_TG?CART_TG.id:'',tgName:CART_TG?CART_TG.name:'',payCur:method==='khqr'&&PAYCUR==='USD'?'USD':'',rate:RATE(),...(method==='cash'&&PAYCASH?{recvR:PAYCASH.r,recvU:PAYCASH.u}:{})};PAYCUR='';PAYCASH=null;
   applyLoyalty(o,+1); applyStock(o,-1); {const oc=orderCost(o);o.cost=oc.c;o.costMiss=oc.miss}
   await putOrder(o); await kvSet('cust',CUST); await saveStockKV();
   if(o.tg) await tgQueue(o.tg,+S.queueOn?'paid':'done','');
@@ -570,21 +604,24 @@ async function finishOrder(method,received,change){
 
 /* ---------- history ---------- */
 async function openHistory(){$('hDate').value=today();await renderHistory();openM('mHist')}
+function payParts(paid){let cashU=0,cashUR=0,cash=0,khqr=0,khqrUR=0,khqrU=0;for(const o of paid){if(o.method==='cash'){cash+=o.total;const u=+o.recvU||0;cashU+=u;cashUR+=Math.round(u*(+o.rate||RATE()))}else if(o.method==='khqr'){khqr+=o.total;if(o.payCur==='USD'){khqrUR+=o.total;khqrU+=o.total/(+o.rate||RATE())}}}
+  return {cashR:cash-cashUR,cashU,khqrR:khqr-khqrUR,khqrU:Math.round(khqrU*100)/100}}
+const usdN=v=>'$'+(Math.round(v*100)/100).toFixed(2).replace(/\.00$/,'');
 async function daySummary(date){
   const os=(await ordersByDate(date)).sort((a,b)=>a.no-b.no), paid=os.filter(o=>o.status==='paid');
   const sum=(arr)=>arr.reduce((a,o)=>a+o.total,0);
   const cups=paid.reduce((a,o)=>a+o.qty,0);
   const items={};paid.forEach(o=>o.items.forEach(i=>{items[i.name]=(items[i.name]||0)+i.qty}));
-  return {os,paid,total:sum(paid),cash:sum(paid.filter(o=>o.method==='cash')),khqr:sum(paid.filter(o=>o.method==='khqr')),cups,voids:os.length-paid.length,items,ch:chStats(paid)};
+  return {os,paid,total:sum(paid),cash:sum(paid.filter(o=>o.method==='cash')),khqr:sum(paid.filter(o=>o.method==='khqr')),khqrUsd:sum(paid.filter(o=>o.method==='khqr'&&o.payCur==='USD')),...payParts(paid),cups,voids:os.length-paid.length,items,ch:chStats(paid)};
 }
 async function renderHistory(){
   const d=$('hDate').value||today(), s=await daySummary(d);
   $('hSum').innerHTML=`<div>សរុប<b>${fmt(s.total)}</b><span class="hint">${s.paid.length} កម្មង់ · ${s.cups} កែវ</span></div><div>🚶 មកហាងផ្ទាល់<b>${s.ch.wN} កម្មង់</b><span class="hint">${fmt(s.ch.wT)} · ${s.ch.wC} កែវ</span></div><div>📱 Telegram<b>${s.ch.tN} កម្មង់</b><span class="hint">${fmt(s.ch.tT)} · ${s.ch.tC} កែវ</span></div><div>សាច់ប្រាក់<b>${fmt(s.cash)}</b></div><div>KHQR<b>${fmt(s.khqr)}</b></div>`;
-  $('hBody').innerHTML=s.os.slice().reverse().map(o=>`<tr class="${o.status}"><td><b class="chc ${oCh(o)}">${esc(oCode(o))}</b></td><td>${o.time}</td><td>${o.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td>${fmt(o.total)}</td><td>${o.method==='cash'?'សាច់ប្រាក់':'KHQR'}</td><td>${o.synced?'✓':'⟳'}</td><td><button class="sbtn" onclick="reprint('${o.id}')">🖨</button><button class="sbtn" title="ស្ទីគ័រកែវ" onclick="relabel('${o.id}')">🏷</button>${o.status==='paid'?`<button class="sbtn" onclick="askPin(()=>voidOrder('${o.id}'))">លុប</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">មិនទាន់មានការលក់</td></tr>';
+  $('hBody').innerHTML=s.os.slice().reverse().map(o=>`<tr class="${o.status}"><td><b class="chc ${oCh(o)}">${esc(oCode(o))}</b></td><td>${t12(o.time)}</td><td>${o.items.map(i=>esc(i.name)+' ×'+i.qty).join('<br>')}</td><td>${fmt(o.total)}</td><td>${o.method==='cash'?'សាច់ប្រាក់':'KHQR'}</td><td>${o.synced?'✓':'⟳'}</td><td><button class="sbtn" onclick="reprint('${o.id}')">🖨</button><button class="sbtn" title="ស្ទីគ័រកែវ" onclick="relabel('${o.id}')">🏷</button>${o.status==='paid'?`<button class="sbtn" onclick="askPin(()=>voidOrder('${o.id}'))">លុប</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">មិនទាន់មានការលក់</td></tr>';
 }
 async function relabel(id){const o=await getOrder(id);printLabels(o).catch(e=>toast('បោះពុម្ពមិនបាន ៖ '+e.message,4000))}
 async function reprint(id){const o=await getOrder(id);printOrder(o,true).catch(e=>toast('បោះពុម្ពមិនបាន ៖ '+e.message,4000))}
-async function voidOrder(id){const o=await getOrder(id);if(!o||o.status==='void')return;applyLoyalty(o,-1);if(o.stockApplied)applyStock(o,+1);await kvSet('cust',CUST);await saveStockKV();o.status='void';o.synced=0;o.updatedAt=Date.now();await putOrder(o);toast('បានលុបកម្មង់ #'+pad(o.no,3));renderHistory();updateToday();syncNow()}
+async function voidOrder(id){const o=await getOrder(id);if(!o||o.status==='void')return;applyLoyalty(o,-1);if(o.stockApplied)applyStock(o,+1);await kvSet('cust',CUST);await saveStockKV();o.status='void';o.synced=0;o.updatedAt=Date.now();await putOrder(o);toast('បានលុបកម្មង់ '+oCode(o));renderHistory();updateToday();syncNow()}
 async function updateToday(){const s=await daySummary(today());$('today').textContent=`ថ្ងៃនេះ ${fmt(s.total)} · ${s.cups} កែវ`}
 
 /* ---------- PIN ---------- */
@@ -594,17 +631,17 @@ function pinOk(){if($('pIn').value===String(S.pin)){closeM('mPin');PIN_CB&&PIN_C
 
 /* ---------- settings ---------- */
 function openSettings(){accBuild();
-  $('sUrl').value=S.url;$('sKey').value=S.key;$('sDev').value=S.dev;$('sPm').value=S.pm;$('sPaper').value=S.paper;$('sAuto').value=S.auto;$('sCopies').value=S.copies;$('sLbOn').value=String(S.lbOn||0);{$('sPayMin').value=S.payMin||15;payStat();const T=S.cdT||{},W=S.cdW||{};$('sCdTOn').value=String(+T.on||0);$('sCdTAmt').value=T.amt||'';$('sCdTType').value=T.type||'pct';$('sCdWOn').value=String(+W.on||0);$('sCdWAmt').value=W.amt||'';$('sCdWType').value=W.type||'pct'}$('sVoiceOn').value=String(S.voiceOn??1);$('sVoiceRate').value=String(S.voiceRate||0.9);$('sVoiceRep').value=String(S.voiceRep||1);voiceFill();$('sRcMode').value=S.rcMode||'always';$('sLbQr').value=String(S.lbQr??1);$('sLbSize').value=S.lbSize||'roll';
+  $('sUrl').value=S.url;$('sKey').value=S.key;$('sDev').value=S.dev;$('sPm').value=S.pm;$('sPaper').value=S.paper;$('sAuto').value=S.auto;$('sCopies').value=S.copies;$('sLbOn').value=String(S.lbOn||0);{$('sPayMin').value=S.payMin||15;payStat();const T=S.cdT||{},W=S.cdW||{};$('sCdTOn').value=String(+T.on||0);$('sCdTAmt').value=T.amt||'';$('sCdTType').value=T.type||'pct';$('sCdWOn').value=String(+W.on||0);$('sCdWAmt').value=W.amt||'';$('sCdWType').value=W.type||'pct';$('sCdTFrom').value=T.from||'';$('sCdTTo').value=T.to||'';$('sCdWFrom').value=W.from||'';$('sCdWTo').value=W.to||'';cdStat()}$('sVoiceOn').value=String(S.voiceOn??1);$('sVoiceRate').value=String(S.voiceRate||0.9);$('sVoiceRep').value=String(S.voiceRep||1);voiceFill();$('sRcMode').value=S.rcMode||'always';$('sLbQr').value=String(S.lbQr??1);$('sLbSize').value=S.lbSize||'roll';$('sLbPrn').value=S.lbPrn||'same';$('sLbLang').value=S.lbLang||'escpos';$('sPrDark').value=String(S.prDark??1);btStateDraw();
   $('sAddr').value=S.shopAddr||'';$('sHours').value=S.shopHours||'';$('sPhone').value=S.shopPhone||'';$('sMap').value=S.shopMap||'';drawReady();
   $('sL1').value=S.l1;$('sL2').value=S.l2;$('sL3').value=S.l3;$('sFoot').value=S.foot;$('sRate').value=S.rate;$('sPin').value='';
-  storageInfo(); adDraw(); $('sShiftOn').value=String(S.shiftOn??1); $('sMsrc').value=S.msrc||'sheet'; $('sLoyOn').value=String(S.loyOn??1); $('sLoyN').value=S.loyN||10; $('sTgOn').value=String(S.tgOn||0); $('sPromoOn').value=String(S.promoOn||0);$('sPromoFrom').value=S.promoFrom||'06:00';$('sPromoTo').value=S.promoTo||'07:00';$('sPromoAmt').value=S.promoAmt||'';$('sPromoType').value=S.promoType||'cup';$('sKqOn').value=String(S.kqOn||0);$('sKqId').value=S.kqId||'';$('sKqName').value=S.kqName||'HANG KAFE';$('sKqCur').value=S.kqCur||'KHR';$('sKqCity').value=S.kqCity||'Phnom Penh';$('sKqRaw').value=S.kqRaw||'';kqStatus();$('sQueueOn').value=String(S.queueOn||0);dispLinkDraw(); meRender(); openM('mSet');
+  storageInfo(); adDraw(); $('sShiftOn').value=String(S.shiftOn??1); $('sMsrc').value=S.msrc||'sheet'; $('sLoyOn').value=String(S.loyOn??1); $('sLoyN').value=S.loyN||10; $('sTgOn').value=String(S.tgOn||0); $('sPromoOn').value=String(S.promoOn||0);$('sPromoFrom').value=S.promoFrom||'06:00';$('sPromoTo').value=S.promoTo||'07:00';$('sPromoAmt').value=S.promoAmt||'';$('sPromoType').value=S.promoType||'cup';$('sKqOn').value=String(S.kqOn||0);$('sKqId').value=S.kqId||'';$('sKqName').value=S.kqName||'HANG KAFE';$('sKqCur').value=S.kqCur||'KHR';$('sKqCity').value=S.kqCity||'Phnom Penh';$('sKqRaw').value=S.kqRaw||'';$('sKqRaw2').value=S.kqRaw2||'';kqStatus();$('sQueueOn').value=String(S.queueOn||0);dispLinkDraw(); meRender(); openM('mSet');
 }
 async function saveSettings(){
   Object.assign(S,{url:$('sUrl').value.trim(),key:$('sKey').value.trim(),dev:($('sDev').value.trim()||'T1').replace(/[^A-Za-z0-9]/g,'').slice(0,6)||'T1',pm:$('sPm').value,paper:+$('sPaper').value,auto:+$('sAuto').value,copies:+$('sCopies').value,
     l1:$('sL1').value,l2:$('sL2').value,l3:$('sL3').value,foot:$('sFoot').value,rate:+$('sRate').value||4100});
   S.msrc=$('sMsrc').value; S.shiftOn=+$('sShiftOn').value; S.loyOn=+$('sLoyOn').value; S.loyN=Math.max(2,+$('sLoyN').value||10); const tgWas=+S.tgOn; S.tgOn=+$('sTgOn').value;
   S.promoOn=+$('sPromoOn').value;S.promoFrom=$('sPromoFrom').value||'06:00';S.promoTo=$('sPromoTo').value||'07:00';S.promoAmt=+String($('sPromoAmt').value).replace(/[^0-9.]/g,'')||0;S.promoType=$('sPromoType').value;
-  S.lbOn=+$('sLbOn').value;S.payMin=Math.max(5,Math.min(60,+$('sPayMin').value||15));S.cdT={on:+$('sCdTOn').value,amt:Math.max(0,+$('sCdTAmt').value||0),type:$('sCdTType').value};S.cdW={on:+$('sCdWOn').value,amt:Math.max(0,+$('sCdWAmt').value||0),type:$('sCdWType').value};if(S.cdT.type==='pct')S.cdT.amt=Math.min(100,S.cdT.amt);if(S.cdW.type==='pct')S.cdW.amt=Math.min(100,S.cdW.amt);S.voiceOn=+$('sVoiceOn').value;S.voiceName=$('sVoiceName').value||'';S.voiceRate=+$('sVoiceRate').value||0.9;S.voiceRep=+$('sVoiceRep').value||1;S.rcMode=$('sRcMode').value||'always';S.lbQr=+$('sLbQr').value;S.lbSize=$('sLbSize').value||'roll';S.kqOn=+$('sKqOn').value;S.kqId=$('sKqId').value.trim();S.kqName=($('sKqName').value||'HANG KAFE').replace(/[^\x20-\x7E]/g,'').trim().slice(0,25)||'HANG KAFE';S.kqCur=$('sKqCur').value;S.queueOn=+$('sQueueOn').value;S.kqRaw=$('sKqRaw').value.replace(/[\r\n]+/g,'').trim();S.kqCity=($('sKqCity').value||'Phnom Penh').replace(/[^\x20-\x7E]/g,'').trim().slice(0,15)||'Phnom Penh';
+  S.lbOn=+$('sLbOn').value;S.payMin=Math.max(5,Math.min(60,+$('sPayMin').value||15));S.cdT={on:+$('sCdTOn').value,amt:Math.max(0,+$('sCdTAmt').value||0),type:$('sCdTType').value,from:$('sCdTFrom').value||'',to:$('sCdTTo').value||''};S.cdW={on:+$('sCdWOn').value,amt:Math.max(0,+$('sCdWAmt').value||0),type:$('sCdWType').value,from:$('sCdWFrom').value||'',to:$('sCdWTo').value||''};for(const c of [S.cdT,S.cdW])if(c.from&&c.to&&c.to<=c.from){c.to='';toast('⚠️ ថ្ងៃ-ម៉ោង «ដល់» ត្រូវនៅក្រោយ «ចាប់ពី» · បានលុបចោល',4500)}if(S.cdT.type==='pct')S.cdT.amt=Math.min(100,S.cdT.amt);if(S.cdW.type==='pct')S.cdW.amt=Math.min(100,S.cdW.amt);S.voiceOn=+$('sVoiceOn').value;S.voiceName=$('sVoiceName').value||'';S.voiceRate=+$('sVoiceRate').value||0.9;S.voiceRep=+$('sVoiceRep').value||1;S.rcMode=$('sRcMode').value||'always';S.lbQr=+$('sLbQr').value;S.lbSize=$('sLbSize').value||'roll';S.lbPrn=$('sLbPrn').value||'same';S.lbLang=$('sLbLang').value||'escpos';S.prDark=+$('sPrDark').value;if(/^tspl/.test(S.lbLang)&&S.lbSize==='roll'){S.lbLang='escpos';toast('TSPL ប្រើបានតែជាមួយក្រដាស Label (40×30…) · បានប្តូរទៅ ESC/POS',4500)}if(S.lbPrn===S.pm&&S.pm!=='bluetooth'&&S.lbPrn!=='same')toast('⚠️ '+(S.pm==='rawbt'?'RawBT':'Browser Print')+' ប្រើម៉ាស៊ីនតែមួយ · ស្ទីគ័រនឹងចេញពីម៉ាស៊ីន Receipt · ណែនាំ ៖ ស្ទីគ័រ = Bluetooth ផ្ទាល់',6000);S.kqOn=+$('sKqOn').value;S.kqId=$('sKqId').value.trim();S.kqName=($('sKqName').value||'HANG KAFE').replace(/[^\x20-\x7E]/g,'').trim().slice(0,25)||'HANG KAFE';S.kqCur=$('sKqCur').value;S.queueOn=+$('sQueueOn').value;S.kqRaw=$('sKqRaw').value.replace(/[\r\n]+/g,'').trim();S.kqRaw2=$('sKqRaw2').value.replace(/[\r\n]+/g,'').trim();S.kqCity=($('sKqCity').value||'Phnom Penh').replace(/[^\x20-\x7E]/g,'').trim().slice(0,15)||'Phnom Penh';
   if($('sPin').value.trim()) S.pin=$('sPin').value.trim();
   shopFill();S.l1=$('sL1').value;S.l2=$('sL2').value;S.shopAddr=$('sAddr').value.trim();S.shopHours=$('sHours').value.trim();S.shopPhone=$('sPhone').value.trim();{const m=$('sMap').value.trim();S.shopMap=/^https:\/\//.test(m)?m:''}
   await kvSet('settings',S); applyPaper(); renderCart(); updateSyncPill(); renderTgBtn(); renderQBtn(); if(tgWas!==S.tgOn){pushTgOpen();tgPoll()}
@@ -615,8 +652,30 @@ async function storageInfo(){
   let t=`កម្មង់ក្នុងថេប្លេត ៖ ${all.length} · មិនទាន់ Sync ៖ ${pend}`;
   if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();t+=` · ប្រើ ${(e.usage/1048576).toFixed(1)} MB`}
   if(navigator.storage&&navigator.storage.persisted){t+=(await navigator.storage.persisted())?' · ទិន្នន័យការពារពីការលុបស្វ័យប្រវត្តិ ✓':' · ⚠ Browser អាចលុបទិន្នន័យ បើ Storage ពេញ — Sync ឱ្យបានញឹកញាប់'}
-  const lb=await kvGet('lastBackup');t+=' · បម្រុងទុកចុងក្រោយ ៖ '+(lb?new Date(lb).toLocaleString():'មិនទាន់');$('stInfo').textContent=t;
+  const lb=await kvGet('lastBackup');t+=' · បម្រុងទុកចុងក្រោយ ៖ '+(lb?dtStr(lb):'មិនទាន់');$('stInfo').textContent=t;
+  driveInfoDraw();
 }
+async function driveInfoDraw(){
+  const el=$('driveInfo');if(!el)return;const g=await kvGet('driveBk');
+  el.innerHTML='☁️ Google Drive ៖ '+(g&&g.at?'Backup ចុងក្រោយ '+esc(dtStr(g.at))+(g.folder?` · <a href="${esc(g.folder)}" target="_blank" rel="noopener">📁 បើក Folder ហាង</a>`:''):'មិនទាន់ Backup')+' · ស្វ័យប្រវត្តិ ពេលបិទវេន ឬក្រោយម៉ោង 9:00 PM (១ដង/ថ្ងៃ)';
+}
+let driveBusy=false;
+async function driveBackup(manual){
+  if(!S.url){if(manual)toast('សូមដាក់ URL របស់ Apps Script ក្នុងការកំណត់ជាមុនសិន');return}
+  if(!navigator.onLine){if(manual)toast('គ្មានអ៊ីនធឺណិត · សូមព្យាយាមម្តងទៀតពេលមានអ៊ីនធឺណិត',4000);return}
+  if(driveBusy)return;driveBusy=true;const b=$('bDrive'),bt=b&&b.textContent;if(b){b.disabled=true;b.textContent='⏳ កំពុង Backup…'}
+  try{
+    const cut=new Date(Date.now()-60*864e5).toLocaleDateString('en-CA');
+    const orders=(await allOrders()).filter(o=>String(o.date||'')>=cut).map(o=>({...o,synced:undefined}));
+    const data=JSON.stringify({app:'HANG KAFE POS',kind:'drive',exported:new Date().toISOString(),dev:S.dev,settings:{...S,pin:undefined,key:undefined,url:undefined},menu:ALLMENU||MENU,cust:CUST,stock:STOCK,recipes:RECIPE,orders});
+    const j=await api('POST',{},{key:S.key,dev:S.dev,orders:[],tabBackup:{data},bkSheet:manual?1:0});
+    const t=j.tabBackup||{};if(!t.ok)throw new Error(t.error||'Server មិនទាន់ Update · សូម Deploy កំណែថ្មី');
+    await kvSet('driveBk',{at:Date.now(),folder:t.folder||'',name:t.name||''});await kvSet('driveBkDay',today());
+    if(manual){const sh=j.bkSheet;toast('☁️ Backup ទៅ Google Drive រួចរាល់ ✓'+(sh&&!sh.ok?' · ⚠ Sheet ៖ '+sh.error:''),4000)}
+  }catch(e){if(manual)toast('Backup ទៅ Drive មិនបាន ៖ '+e.message,5000)}
+  finally{driveBusy=false;if(b){b.disabled=false;b.textContent=bt}driveInfoDraw()}
+}
+async function driveAuto(){if(!S.url||!navigator.onLine||driveBusy)return;if((await kvGet('driveBkDay'))===today())return;if(new Date().getHours()>=21)driveBackup(false)}
 async function exportBackup(){
   await kvSet('lastBackup',Date.now());const data={app:'HANG KAFE POS',exported:new Date().toISOString(),settings:{...S,pin:undefined},menu:ALLMENU||MENU,imgs:IMG,cust:CUST,stock:STOCK,recipes:RECIPE,orders:await allOrders()};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`hangkafe-backup-${today()}.json`;a.click();
@@ -649,7 +708,7 @@ async function api(method,params,body){
   const r=await fetch(u.toString(),method==='POST'?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{method:'GET'});
   const j=await r.json(); if(!j.ok) throw new Error(j.error||'error'); return j;
 }
-async function syncNow(manual){await syncOrders(manual);await syncExtras();if(+S.tgOn)tgPoll()}
+async function syncNow(manual){await syncOrders(manual);await syncExtras();if(+S.tgOn)tgPoll();driveAuto()}
 async function syncOrders(manual){
   const pend=await unsynced();
   if(!S.url||!navigator.onLine||syncing){updateSyncPill(pend.length);if(manual&&!S.url)toast('សូមដាក់ URL របស់ Apps Script ក្នុងការកំណត់');return}
@@ -685,7 +744,7 @@ function wrapText(ctx,text,maxW){const words=String(text).split(' ');const lines
 async function renderReceipt(blocks){
   await document.fonts.load('700 24px KP','ក');await document.fonts.load('400 24px KP','ក');
   const W=S.paper==80?576:384, M=8, sc=W/384;
-  const c=document.createElement('canvas');c.width=W;c.height=4000;const x=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=W;c.height=4000;const x=inkCtx(c.getContext('2d'));
   x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#000';x.textBaseline='top';
   let y=10;
   const font=(sz,b)=>x.font=`${b?700:400} ${Math.round(sz*sc)}px KP, sans-serif`;
@@ -696,31 +755,38 @@ async function renderReceipt(blocks){
     if(b.t==='logo'){const img=await loadLogo();if(img){const h=Math.round(150*sc),w=h*img.width/img.height;x.drawImage(img,(W-w)/2,y,w,h);y+=h+8}}
     else if(b.t==='c')center(b.v,b.sz||18,b.b,b.gap);
     else if(b.t==='lr')lr(b.l,b.r,b.sz||18,b.b);
-    else if(b.t==='small'){font(b.sz||15,false);x.fillStyle='#000';for(const l of wrapText(x,b.v,W-2*M-24)){x.fillText(l,M+24,y);y+=Math.round((b.sz||15)*sc*1.5)}}
+    else if(b.t==='small'){font(b.sz||15,!!b.b);x.fillStyle='#000';for(const l of wrapText(x,b.v,W-2*M-24)){x.fillText(l,M+24,y);y+=Math.round((b.sz||15)*sc*1.5)}}
     else if(b.t==='dash')dash();
     else if(b.t==='gap')y+=b.v;
   }
   y+=20;
-  const o=document.createElement('canvas');o.width=W;o.height=y;const ox=o.getContext('2d');ox.drawImage(c,0,0);return o;
+  const o=document.createElement('canvas');o.width=W;o.height=y;const ox=o.getContext('2d');ox.drawImage(c,0,0);return toBW(o);
 }
 function orderBlocks(o,reprint){
-  const b=[{t:'logo'},{t:'c',v:S.l1,sz:15,gap:0},{t:'c',v:S.l2,sz:15,gap:0},{t:'c',v:S.l3,sz:15},{t:'dash'},
-    {t:'c',v:'លេខ '+oCode(o),sz:34,b:true,gap:0},{t:'c',v:oCh(o)==='tg'?'កម្មង់តាម Telegram':'មកហាងផ្ទាល់',sz:15,b:true,gap:0},{t:'c',v:`${o.date} · ${o.time}`+(reprint?' · (បោះពុម្ពឡើងវិញ)':''),sz:15},{t:'dash'}];
+  const b=[{t:'logo'},{t:'c',v:S.l1,sz:17,b:true,gap:0},{t:'c',v:S.l2,sz:17,b:true,gap:0},{t:'c',v:S.l3,sz:16},{t:'dash'},
+    {t:'c',v:'លេខ '+oCode(o),sz:38,b:true,gap:0},{t:'c',v:oCh(o)==='tg'?'កម្មង់តាម Telegram':'មកហាងផ្ទាល់',sz:17,b:true,gap:0},{t:'c',v:`${dmy(o.date)} · ${t12(o.time)}`+(reprint?' · (បោះពុម្ពឡើងវិញ)':''),sz:17,b:true},{t:'dash'}];
   if(o.status==='void')b.push({t:'c',v:'*** បានលុប / VOID ***',sz:22,b:true});
-  for(const i of o.items){b.push({t:'lr',l:`${i.name} ×${i.qty}`,r:fmt(i.price*i.qty),sz:19,b:true});const op=optLabel(i);if(op)b.push({t:'small',v:op})}
-  if(o.discount-(+o.promo||0)-(+o.chd||0)>0)b.push({t:'lr',l:'កែវឥតគិតថ្លៃ (សមាជិក)',r:'−'+fmt(o.discount-(+o.promo||0)-(+o.chd||0)),sz:17,b:true});
-  if(+o.chd)b.push({t:'lr',l:oCh(o)==='tg'?'បញ្ចុះ Telegram':'បញ្ចុះមកហាងផ្ទាល់',r:'−'+fmt(o.chd),sz:17,b:true});
-  if(+o.promo)b.push({t:'lr',l:'បញ្ចុះតាមម៉ោង',r:'−'+fmt(o.promo),sz:17,b:true});
-  b.push({t:'dash'},{t:'lr',l:'សរុប',r:fmt(o.total),sz:26,b:true},{t:'lr',l:'',r:usd(o.total),sz:15});
-  if(o.method==='cash')b.push({t:'lr',l:'ប្រាក់ទទួល',r:fmt(o.received),sz:17},{t:'lr',l:'ប្រាក់អាប់',r:fmt(o.change),sz:17});
-  else b.push({t:'lr',l:'បង់តាម',r:'KHQR',sz:17});
-  if(o.cust){const N=o.loyN||10,st=o.stampsAfter??0;b.push({t:'dash'},{t:'c',v:'សមាជិក '+(o.custName||'')+' '+maskPhone(o.cust),sz:16,b:true,gap:0},{t:'c',v:`ពិន្ទុ ${st%N}/${N}`+(st>=N?' · កែវបន្ទាប់ថែមជូនឥតគិតថ្លៃ':` · សល់តែ ${N-st%N} កែវទៀត`),sz:16})}
-  if(o.tg)b.push({t:'c',v:'Telegram '+o.tg+(o.tgName?' · '+o.tgName:''),sz:15});
-  b.push({t:'dash'},{t:'c',v:S.foot,sz:19,b:true,gap:2},{t:'c',v:o.id,sz:12});
+  for(const i of o.items){b.push({t:'lr',l:`${i.name} ×${i.qty}`,r:fmt(i.price*i.qty),sz:21,b:true});const op=optLabel(i);if(op)b.push({t:'small',v:op,sz:17,b:true})}
+  if(o.discount-(+o.promo||0)-(+o.chd||0)>0)b.push({t:'lr',l:'កែវឥតគិតថ្លៃ (សមាជិក)',r:'−'+fmt(o.discount-(+o.promo||0)-(+o.chd||0)),sz:19,b:true});
+  if(+o.chd)b.push({t:'lr',l:oCh(o)==='tg'?'បញ្ចុះ Telegram':'បញ្ចុះមកហាងផ្ទាល់',r:'−'+fmt(o.chd),sz:19,b:true});
+  if(+o.promo)b.push({t:'lr',l:'បញ្ចុះតាមម៉ោង',r:'−'+fmt(o.promo),sz:19,b:true});
+  b.push({t:'dash'},{t:'lr',l:'សរុប',r:fmt(o.total),sz:30,b:true},{t:'lr',l:'',r:usd(o.total),sz:18,b:true});
+  if(o.method==='cash')b.push({t:'lr',l:'ប្រាក់ទទួល',r:+o.recvU?'$'+o.recvU+(+o.recvR?' + '+fmt(o.recvR):''):fmt(o.received),sz:19,b:true},{t:'lr',l:'ប្រាក់អាប់',r:fmt(o.change),sz:19,b:true});
+  else b.push({t:'lr',l:'បង់តាម',r:o.payCur==='USD'?'KHQR $ ('+usd(o.total)+')':'KHQR',sz:19,b:true});
+  if(o.cust){const N=o.loyN||10,st=o.stampsAfter??0;b.push({t:'dash'},{t:'c',v:(o.tg||oCh(o)==='tg')?'សមាជិក':'សមាជិក '+(o.custName||'')+' '+maskPhone(o.cust),sz:18,b:true,gap:0},{t:'c',v:`ពិន្ទុ ${st%N}/${N}`+(st>=N?' · កែវបន្ទាប់ថែមជូនឥតគិតថ្លៃ':` · សល់តែ ${N-st%N} កែវទៀត`),sz:17,b:true})}
+  b.push({t:'dash'},{t:'c',v:S.foot,sz:20,b:true,gap:2},{t:'c',v:o.id,sz:13});
   return b;
 }
 
-/* ---------- ESC/POS ---------- */
+/* ---------- ESC/POS · TSPL ---------- */
+function inkLv(){const v=+(S.prDark??1);return v===2?2:v===0?0:1}
+function inkCtx(x){const f=x.fillText.bind(x),w=[0,0.012,0.022][inkLv()];if(!w)return x;x.fillText=(t,a,b)=>{f(t,a,b);const px=parseFloat((x.font.match(/([\d.]+)px/)||[])[1])||16;if(px<18)return;x.save();x.lineWidth=px*w;x.lineJoin='round';x.strokeStyle=x.fillStyle;x.strokeText(t,a,b);x.restore()};return x}
+function crispURL(cv){const k=3,c=document.createElement('canvas');c.width=cv.width*k;c.height=cv.height*k;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(cv,0,0,c.width,c.height);return c.toDataURL('image/png')}
+function toBW(c){const th=[140,165,185][inkLv()],x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){const v=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]<th&&d[i+3]>100)?0:255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}x.putImageData(im,0,0);return c}
+function tsplRaster(canvas,inv){const W=canvas.width,H=canvas.height,bw=Math.ceil(W/8),d=canvas.getContext('2d').getImageData(0,0,W,H).data,z=lbDims().mm;
+  const bmp=new Uint8Array(bw*H).fill(inv?0:255);for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=(y*W+xx)*4;if(d[i]<128&&d[i+3]>100){const k=y*bw+(xx>>3),m=0x80>>(xx&7);if(inv)bmp[k]|=m;else bmp[k]&=~m}}
+  const e=new TextEncoder(),h=e.encode(`SIZE ${z[0]} mm,${z[1]} mm\r\nGAP 2 mm,0 mm\r\nDIRECTION 1\r\nREFERENCE 0,0\r\nCLS\r\nBITMAP 0,0,${bw},${H},0,`),t=e.encode('\r\nPRINT 1,1\r\n'),out=new Uint8Array(h.length+bmp.length+t.length);out.set(h,0);out.set(bmp,h.length);out.set(t,h.length+bmp.length);return out}
+function jobBytes(j){if(j.label&&lbDims().label&&/^tspl/.test(S.lbLang||''))return tsplRaster(j.cv,S.lbLang==='tspli');return escposRaster(j.cv,j.label)}
 function escposRaster(canvas,label){
   const W=canvas.width,H=canvas.height,bw=Math.ceil(W/8);const d=canvas.getContext('2d').getImageData(0,0,W,H).data;
   const parts=[new Uint8Array([0x1B,0x40])];
@@ -730,23 +796,25 @@ function escposRaster(canvas,label){
   parts.push(new Uint8Array(label?[0x1D,0x0C]:[0x1B,0x64,0x04,0x1D,0x56,0x42,0x00]));
   const n=parts.reduce((a,p)=>a+p.length,0),out=new Uint8Array(n);let k=0;for(const p of parts){out.set(p,k);k+=p.length}return out;
 }
-let BT={dev:null,ch:null};
+let BT={dev:null,ch:null},BT2={dev:null,ch:null};const btSlot=s=>s==='l'?BT2:BT;
 const BT_SERVICES=['000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','0000ff00-0000-1000-8000-00805f9b34fb','0000ffe0-0000-1000-8000-00805f9b34fb','0000ae30-0000-1000-8000-00805f9b34fb'];
 async function btFindChar(dev){
   const g=await dev.gatt.connect();const svs=await g.getPrimaryServices();
   for(const s of svs){for(const c of await s.getCharacteristics()){if(c.properties.write||c.properties.writeWithoutResponse)return c}}
   throw new Error('រកមិនឃើញ characteristic សម្រាប់បោះពុម្ព');
 }
-async function btConnect(){
+async function btConnect(slot){slot=slot==='l'?'l':'r';
   if(!navigator.bluetooth){toast('Browser នេះមិនគាំទ្រ Bluetooth ផ្ទាល់ ៖ ប្រើ Chrome លើ Android ឬជ្រើស RawBT / Browser Print',5000);return}
-  try{const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BT_SERVICES});BT.dev=dev;BT.ch=await btFindChar(dev);$('btState').textContent='✓ '+(dev.name||'printer');toast('ភ្ជាប់ '+(dev.name||'printer')+' បាន ✓')}
+  try{const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BT_SERVICES});const B=btSlot(slot);B.dev=dev;B.ch=await btFindChar(dev);
+    if(slot==='l'){S.btL=dev.id;S.btLN=dev.name||''}else{S.btR=dev.id;S.btRN=dev.name||''}await kvSet('settings',S);btStateDraw();toast('ភ្ជាប់ '+(dev.name||'printer')+' បាន ✓ ('+(slot==='l'?'ស្ទីគ័រ':'Receipt')+')')}
   catch(e){toast('ភ្ជាប់មិនបាន ៖ '+e.message,4000)}
 }
-async function btWrite(bytes){
-  if(!BT.ch){if(navigator.bluetooth&&navigator.bluetooth.getDevices){const ds=await navigator.bluetooth.getDevices();if(ds[0]){BT.dev=ds[0];BT.ch=await btFindChar(ds[0])}}}
-  if(!BT.ch)throw new Error('មិនទាន់ភ្ជាប់ Bluetooth ៖ ចូល ការកំណត់ › ភ្ជាប់ Bluetooth');
-  if(!BT.dev.gatt.connected)BT.ch=await btFindChar(BT.dev);
-  const ch=BT.ch,step=180;
+function btStateDraw(){const a=$('btState'),b=$('btState2');if(a)a.textContent=S.btRN||BT.dev?'🧾 '+((BT.dev&&BT.dev.name)||S.btRN||'printer')+(BT.ch?' ✓':''):'';if(b)b.textContent=S.btLN||BT2.dev?'🏷 '+((BT2.dev&&BT2.dev.name)||S.btLN||'printer')+(BT2.ch?' ✓':''):''}
+async function btWrite(bytes,slot){const B=btSlot(slot),want=slot==='l'?S.btL:S.btR,other=slot==='l'?S.btR:S.btL;
+  if(!B.ch){if(navigator.bluetooth&&navigator.bluetooth.getDevices){const ds=await navigator.bluetooth.getDevices();const d=ds.find(x=>want&&x.id===want)||(!want?ds.find(x=>x.id!==other):null);if(d){B.dev=d;B.ch=await btFindChar(d)}}}
+  if(!B.ch)throw new Error('មិនទាន់ភ្ជាប់ Bluetooth '+(slot==='l'?'ម៉ាស៊ីនស្ទីគ័រ':'ម៉ាស៊ីន Receipt')+' ៖ 🔒 គ្រប់គ្រង › ⚙️ › ២. › 🔗 ភ្ជាប់');
+  if(!B.dev.gatt.connected)B.ch=await btFindChar(B.dev);
+  const ch=B.ch,step=180;
   for(let i=0;i<bytes.length;i+=step){const part=bytes.slice(i,i+step);if(ch.properties.writeWithoutResponse&&ch.writeValueWithoutResponse)await ch.writeValueWithoutResponse(part);else await ch.writeValue(part)}
 }
 function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(s)}
@@ -755,14 +823,16 @@ async function sendToPrinter(canvas){
   const copies=Math.max(1,+S.copies||1);
   if(S.pm==='bluetooth'){const by=escposRaster(canvas);for(let i=0;i<copies;i++)await btWrite(by)}
   else if(S.pm==='rawbt'){let by=escposRaster(canvas);if(copies>1){const t=new Uint8Array(by.length*copies);for(let i=0;i<copies;i++)t.set(by,i*by.length);by=t}location.href='intent:base64,'+b64(by)+'#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;'}
-  else{const url=canvas.toDataURL('image/png');$('printArea').innerHTML=Array(copies).fill(`<img src="${url}" style="break-after:page">`).join('');await new Promise(r=>setTimeout(r,150));window.print()}
+  else{const url=crispURL(canvas);$('printArea').innerHTML=Array(copies).fill(`<img src="${url}" style="break-after:page">`).join('');await new Promise(r=>setTimeout(r,150));window.print()}
 }
 async function printOrder(o,re,withLabels){
   const mode=withLabels?(S.rcMode||'always'):'always',lb=withLabels&&+S.lbOn?await renderLabels(o):[];
-  if(mode!=='always'){if(mode==='ask')rcAskShow(o);if(lb.length)await sendJobs(lb);return}
+  if(mode!=='always'){if(mode==='ask')rcAskShow(o);if(lb.length)await sendJobs(lb,lbRoute(),lbSep()?'l':'r');return}
   window.__lastReceipt=await renderReceipt(orderBlocks(o,re));
   if(!lb.length)return sendToPrinter(window.__lastReceipt);
-  return sendJobs([...Array(Math.max(1,+S.copies||1)).fill({cv:window.__lastReceipt}),...lb])}
+  const rc=Array(Math.max(1,+S.copies||1)).fill({cv:window.__lastReceipt});
+  if(!lbSep())return sendJobs([...rc,...lb]);
+  return routeJobs([[S.pm,'r',rc],[lbRoute(),'l',lb]])}
 let RC_ASK=null;
 function rcAskShow(o){RC_ASK=o;const b=$('rcAsk');b.textContent='🖨 Receipt '+oCode(o);b.style.display='';clearTimeout(b._t);b._t=setTimeout(()=>{b.style.display='none';RC_ASK=null},15000)}
 function rcAskPrint(){const b=$('rcAsk');b.style.display='none';clearTimeout(b._t);if(RC_ASK)printOrder(RC_ASK).catch(e=>toast('បោះពុម្ពមិនបាន ៖ '+e.message,4000));RC_ASK=null}
@@ -774,7 +844,7 @@ function lbCups(o){const out=[];for(const i of o.items||[])for(let k=0;k<(+i.qty
 async function renderLabel(o,i,n,tot){
   await document.fonts.load('700 24px KP','ក');await document.fonts.load('400 24px KP','ក');
   const D=lbDims(),W=D.W,M=Math.round(W*0.03)+4;
-  const draw=(k,real)=>{const c=document.createElement('canvas');c.width=W;c.height=real||1200;const x=c.getContext('2d');
+  const draw=(k,real)=>{const c=document.createElement('canvas');c.width=W;c.height=real||1200;const x=inkCtx(c.getContext('2d'));
     x.fillStyle='#fff';x.fillRect(0,0,W,c.height);x.fillStyle='#000';x.textBaseline='top';
     const f=(sz,b)=>{x.font=`${b?700:400} ${Math.round(sz*k)}px KP, sans-serif`;return Math.round(sz*k*1.32)};
     let y=Math.round(6*k);
@@ -788,35 +858,42 @@ async function renderLabel(o,i,n,tot){
     const qBottom=QW?y0+QW+2*Math.round((W>=380?11:10)*k*1.32):0;
     {let nz=W>=380?24:19;lh=f(nz,true);while(x.measureText(i.name).width>TW&&nz>(W>=380?17:14)){nz--;lh=f(nz,true)}}for(const l of wrapText(x,i.name,TW).slice(0,2)){x.fillText(l,M,y);y+=lh}
     const op=[i.size,i.sugar?'ស្ករ '+i.sugar:'',i.ice?'ទឹកកក '+i.ice:''].filter(Boolean).join(' · ');
-    lh=f(W>=380?19:16,false);if(op)for(const l of wrapText(x,op,TW)){x.fillText(l,M,y);y+=lh}
+    lh=f(W>=380?20:17,true);if(op)for(const l of wrapText(x,op,TW)){x.fillText(l,M,y);y+=lh}
     const ad=(i.adds||[]).map(a=>'+'+a.name).join(' ');if(ad){f(W>=380?19:16,true);for(const l of wrapText(x,ad,TW)){x.fillText(l,M,y);y+=lh}}
     if(i.note){f(W>=380?18:15,false);for(const l of wrapText(x,'«'+i.note+'»',TW).slice(0,2)){x.fillText(l,M,y);y+=lh}}
     y=Math.max(y,qBottom)+Math.round(3*k);
-    lh=f(W>=380?16:13,false);const who=o.tgName?'TG · '+o.tgName:(o.custName||(o.tg?'Telegram':''));
-    const ft=o.time+' · '+String(o.date||'').slice(8,10)+'/'+String(o.date||'').slice(5,7);x.fillText(ft,M,y);
+    lh=f(W>=380?17:14,true);const who=(o.tg||oCh(o)==='tg')?'Telegram':(o.custName||'');
+    const ft=t12(o.time)+' · '+String(o.date||'').slice(8,10)+'/'+String(o.date||'').slice(5,7);x.fillText(ft,M,y);
     if(who){const t=wrapText(x,who,W-2*M-x.measureText(ft).width-12)[0]||'';x.fillText(t,W-M-x.measureText(t).width,y)}y+=lh+Math.round(4*k);
     return{c,y}};
-  if(D.label){let k=W/320*(D.H>=300?1.15:1),r=draw(k);while(r.y>D.H&&k>0.55){k*=0.92;r=draw(k)}const o2=draw(k,D.H).c;return o2}
+  if(D.label){let k=W/320*(D.H>=300?1.15:1),r=draw(k);while(r.y>D.H&&k>0.55){k*=0.92;r=draw(k)}const o2=draw(k,D.H).c;return toBW(o2)}
   const r=draw(W/384);const out=document.createElement('canvas');out.width=W;out.height=r.y+16;const ox=out.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,W,out.height);ox.drawImage(r.c,0,0);
-  ox.fillStyle='#000';for(let xx=0;xx<W;xx+=12)ox.fillRect(xx,out.height-4,6,2);return out}
+  ox.fillStyle='#000';for(let xx=0;xx<W;xx+=12)ox.fillRect(xx,out.height-4,6,2);return toBW(out)}
 async function renderLabels(o){const cups=lbCups(o),out=[],lab=lbDims().label;for(let n=0;n<cups.length;n++)out.push({cv:await renderLabel(o,cups[n],n+1,cups.length),label:lab});return out}
-async function printLabels(o){const lb=await renderLabels(o);if(!lb.length)return;await sendJobs(lb)}
+async function printLabels(o){const lb=await renderLabels(o);if(!lb.length)return;await sendJobs(lb,lbRoute(),lbSep()?'l':'r')}
+async function testBoth(){if(!+S.lbOn){toast('សូមបើក «🏷 ស្ទីគ័របិទកែវ» ជាមុនសិន',4000);return}const o={id:'TEST',no:12,code:'#012',date:today(),time:nowTime(),tgName:'Sokha',items:[{name:'កាហ្វេទឹកដោះគោទឹកកក',price:8000,qty:2,size:'ធំ',sugar:'50%',ice:'តិច',adds:[{name:'Shot'}]},{name:'តែបៃតងទឹកដោះគោ',price:6500,qty:1,size:'តូច',sugar:'100%',ice:'ធម្មតា'}],sub:22500,discount:0,total:22500,method:'cash',received:30000,change:7500,status:'paid'};
+  try{await printOrder(o,false,true);toast('បានផ្ញើ Receipt + ស្ទីគ័រ ៣ សន្លឹក')}catch(e){toast('បោះពុម្ពមិនបាន ៖ '+e.message,5000)}}
 async function testLabel(){const o={no:12,date:today(),time:nowTime(),tgName:'Sokha',items:[{name:'កាហ្វេទឹកដោះគោទឹកកក',qty:2,size:'ធំ',sugar:'50%',ice:'តិច',adds:[{name:'Shot'}]},{name:'តែបៃតងទឹកដោះគោ',qty:1,size:'តូច',sugar:'100%',ice:'ធម្មតា'}]};
   try{await printLabels(o);toast('បានផ្ញើស្ទីគ័រ ៣ សន្លឹក')}catch(e){toast('បោះពុម្ពមិនបាន ៖ '+e.message,4000)}}
-async function sendJobs(jobs){window.__lastJobs=jobs;
-  if(S.pm==='bluetooth'){for(const j of jobs)await btWrite(escposRaster(j.cv,j.label))}
-  else if(S.pm==='rawbt'){const bs=jobs.map(j=>escposRaster(j.cv,j.label)),t=new Uint8Array(bs.reduce((a,b)=>a+b.length,0));let k=0;for(const b of bs){t.set(b,k);k+=b.length}location.href='intent:base64,'+b64(t)+'#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;'}
+/* ផ្លូវបោះពុម្ព ៖ Receipt = S.pm · ស្ទីគ័រ = S.lbPrn (same = ម៉ាស៊ីនដដែល) */
+function lbRoute(){return S.lbPrn&&S.lbPrn!=='same'?S.lbPrn:S.pm}
+function lbSep(){const r=S.lbPrn;return !!r&&r!=='same'&&(r==='bluetooth'||r!==S.pm)}
+async function routeJobs(sets){sets=sets.filter(x=>x[2]&&x[2].length);const bt=sets.filter(x=>x[0]==='bluetooth'),rest=sets.filter(x=>x[0]!=='bluetooth').sort((a,b)=>(a[0]==='rawbt')-(b[0]==='rawbt'));
+  await Promise.all(bt.map(x=>sendJobs(x[2],x[0],x[1])));for(const x of rest)await sendJobs(x[2],x[0],x[1])}
+async function sendJobs(jobs,route,slot){window.__lastJobs=jobs;route=route||S.pm;
+  if(route==='bluetooth'){for(const j of jobs)await btWrite(jobBytes(j),slot)}
+  else if(route==='rawbt'){const bs=jobs.map(jobBytes),t=new Uint8Array(bs.reduce((a,b)=>a+b.length,0));let k=0;for(const b of bs){t.set(b,k);k+=b.length}location.href='intent:base64,'+b64(t)+'#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;'}
   else{const D=lbDims();$('pageSize').textContent=`@page{size:${S.paper}mm auto;margin:0}`+(D.label?`@page lb{size:${D.mm[0]}mm ${D.mm[1]}mm;margin:0} #printArea img.lb{page:lb;width:${D.mm[0]}mm;height:${D.mm[1]}mm}`:'');
-    $('printArea').innerHTML=jobs.map(j=>`<img class="${j.label?'lb':''}" src="${j.cv.toDataURL('image/png')}" style="break-after:page">`).join('');await new Promise(r=>setTimeout(r,150));window.print();setTimeout(applyPaper,1500)}}
+    $('printArea').innerHTML=jobs.map(j=>`<img class="${j.label?'lb':''}" src="${crispURL(j.cv)}" style="break-after:page">`).join('');await new Promise(r=>setTimeout(r,150));window.print();setTimeout(applyPaper,1500)}}
 async function testPrint(){
   const o={id:'TEST',no:0,date:today(),time:nowTime(),items:[{name:'កាហ្វេទឹកដោះគោទឹកកក',price:6000,qty:1,sugar:'50%',ice:'តិច'}],total:6000,method:'cash',received:10000,change:4000,status:'paid'};
   try{await printOrder(o);toast('បានផ្ញើទៅម៉ាស៊ីនបោះពុម្ព')}catch(e){toast('បោះពុម្ពមិនបាន ៖ '+e.message,4000)}
 }
 async function printDaySummary(){
   const d=$('hDate').value||today(),s=await daySummary(d);
-  const b=[{t:'logo'},{t:'c',v:'សរុបប្រចាំថ្ងៃ · បិទវេន',sz:22,b:true,gap:0},{t:'c',v:d+' · បោះពុម្ព '+nowTime(),sz:15},{t:'dash'},
+  const b=[{t:'logo'},{t:'c',v:'សរុបប្រចាំថ្ងៃ · បិទវេន',sz:22,b:true,gap:0},{t:'c',v:dmy(d)+' · បោះពុម្ព '+t12(nowTime()),sz:15},{t:'dash'},
     {t:'lr',l:'ចំនួនកម្មង់',r:String(s.paid.length),sz:18},{t:'lr',l:'ចំនួនកែវ',r:String(s.cups),sz:18},{t:'lr',l:'កម្មង់ដែលលុប',r:String(s.voids),sz:18},{t:'dash'},{t:'lr',l:`មកហាងផ្ទាល់ (#) ${s.ch.wN} កម្មង់`,r:fmt(s.ch.wT),sz:17,b:true},{t:'lr',l:`Telegram (TG) ${s.ch.tN} កម្មង់`,r:fmt(s.ch.tT),sz:17,b:true},{t:'dash'},
-    {t:'lr',l:'សាច់ប្រាក់',r:fmt(s.cash),sz:19,b:true},{t:'lr',l:'KHQR',r:fmt(s.khqr),sz:19,b:true},{t:'lr',l:'សរុប',r:fmt(s.total),sz:26,b:true},{t:'dash'},{t:'c',v:'មុខលក់ដាច់',sz:17,b:true}];
+    {t:'c',v:'ប្រាក់ទទួលតាមប្រភេទ',sz:17,b:true,gap:0},{t:'lr',l:'💵 សាច់ប្រាក់ ៛',r:fmt(s.cashR),sz:19,b:true},{t:'lr',l:'💵 សាច់ប្រាក់ $',r:usdN(s.cashU),sz:19,b:true},{t:'lr',l:'📱 KHQR ៛',r:fmt(s.khqrR),sz:19,b:true},{t:'lr',l:'📱 KHQR $',r:usdN(s.khqrU),sz:19,b:true},{t:'small',v:'(សាច់ប្រាក់ ៛ = ក្រោយអាប់លុយរួច · លុយអាប់ជាលុយរៀល)',sz:13},{t:'lr',l:'សរុប',r:fmt(s.total),sz:26,b:true},{t:'dash'},{t:'c',v:'មុខលក់ដាច់',sz:17,b:true}];
   Object.entries(s.items).sort((a,b)=>b[1]-a[1]).forEach(([n,q])=>b.push({t:'lr',l:n,r:'×'+q,sz:16}));
   b.push(...(await shiftBlocks(d)));
   const fr=s.paid.filter(o=>o.free).length,mem=s.paid.filter(o=>o.cust).length;if(mem)b.push({t:'dash'},{t:'lr',l:'កម្មង់សមាជិក',r:String(mem),sz:16},{t:'lr',l:'កែវឥតគិតថ្លៃ',r:String(fr),sz:16});
@@ -954,47 +1031,52 @@ async function saveMove(){const amt=numOf('mvAmt');if(!amt){toast('សូមប�
   const d=($('hDate')&&$('hDate').value)||today(),sh=await getShift(d);sh.moves.push({ts:Date.now(),type:MOVE_T,amt,reason:$('mvWhy').value.trim()||'ផ្សេងៗ'});await putShift(sh);closeM('mMove');toast((MOVE_T==='out'?'ដកចេញ ':'ដាក់ចូល ')+fmt(amt)+' ✓');if($('mHist').classList.contains('on'))renderHistory()}
 async function cashCalc(d){const sh=await getShift(d),s=await daySummary(d);
   const mi=sh.moves.filter(m=>m.type==='in').reduce((a,m)=>a+m.amt,0),mo=sh.moves.filter(m=>m.type==='out').reduce((a,m)=>a+m.amt,0);
-  return {sh,s,float:+sh.float||0,cashSales:s.cash,moveIn:mi,moveOut:mo,expected:(+sh.float||0)+s.cash+mi-mo}}
+  const expR=(+sh.float||0)+s.cashR+mi-mo,expU=Math.round(s.cashU*100)/100;return {sh,s,float:+sh.float||0,cashSales:s.cash,moveIn:mi,moveOut:mo,expR,expU,expected:expR+Math.round(expU*RATE())}}
 let CC=null;
 async function closeShift(){
   const d=$('hDate').value||today(); CC=await cashCalc(d);
   $('csDate').textContent=d+(CC.sh.staff?' · 👤 '+CC.sh.staff:'');
-  $('csRows').innerHTML=[['លុយដើម (បើកវេន)',CC.float],['លក់ជាសាច់ប្រាក់',CC.cashSales],['ដាក់ចូល',CC.moveIn],['ដកចេញ',-CC.moveOut]].map(([l,v])=>`<div class="row"><span>${l}</span><span>${v<0?'−'+fmt(-v):fmt(v)}</span></div>`).join('')+
+  $('csRows').innerHTML=[['លុយដើម (បើកវេន)',CC.float],['លក់សាច់ប្រាក់ ៛ (ក្រោយអាប់)',CC.s.cashR],['ដាក់ចូល',CC.moveIn],['ដកចេញ',-CC.moveOut||0]].map(([l,v])=>`<div class="row"><span>${l}</span><span>${v<0?'−'+fmt(-v):fmt(v)}</span></div>`).join('')+
     (CC.sh.moves.length?`<div class="hint" style="margin:-2px 0 6px">${CC.sh.moves.map(m=>(m.type==='out'?'− ':'+ ')+fmt(m.amt)+' '+esc(m.reason)).join(' · ')}</div>`:'')+
-    `<div class="row big"><span>លុយគួរមានក្នុងថត</span><b>${fmt(CC.expected)}</b></div><div class="hint">KHQR ${fmt(CC.s.khqr)} មិនរាប់ក្នុងថត</div>`;
+    `<div class="row big"><span>💵 លុយរៀលគួរមានក្នុងថត</span><b>${fmt(CC.expR)}</b></div><div class="row big"><span>💵 លុយដុល្លារគួរមានក្នុងថត</span><b>${usdN(CC.expU)}</b></div>`+`<div class="hint">KHQR ៛ ${fmt(CC.s.khqrR)} · KHQR $ ${usdN(CC.s.khqrU)} → ពិនិត្យក្នុង App ធនាគារ (មិនរាប់ក្នុងថត)</div>`+``;
   $('csRiel').value=CC.sh.close?(+CC.sh.close.riel||0).toLocaleString('en-US'):''; $('csUsd').value=CC.sh.close?(CC.sh.close.usd||''):''; $('csNote').value=CC.sh.close?CC.sh.close.note||'':'';
   moneyKeys('csKeys','csRiel'); csDiff(); openM('mClose');
 }
 function csCounted(){return numOf('csRiel')+Math.round((+$('csUsd').value||0)*(+S.rate||4100))}
-function csDiff(){const c=csCounted(),df=c-CC.expected,has=$('csRiel').value!==''||$('csUsd').value!=='';
-  $('csCnt').textContent=fmt(c); $('csDf').textContent=has?(df===0?'✓ ត្រូវគ្នា':(df>0?'លើស +'+fmt(df):'ខ្វះ −'+fmt(-df))):'—';
-  $('csDf').className=has?(df===0?'ok':(df>0?'over':'short')):''; $('csOk').disabled=!has}
+function csDiff(){const c=csCounted(),has=$('csRiel').value!==''||$('csUsd').value!=='',dR=numOf('csRiel')-CC.expR,dU=Math.round(((+$('csUsd').value||0)-CC.expU)*100)/100;
+  const tx=(d,f)=>d===0?'ត្រូវ ✓':(d>0?'លើស +'+f(d):'ខ្វះ −'+f(-d));
+  $('csCnt').textContent=fmt(numOf('csRiel'))+' + '+usdN(+$('csUsd').value||0); $('csDf').textContent=has?(dR===0&&dU===0?'✓ ត្រូវគ្នាទាំងពីរ':'៛ '+tx(dR,fmt)+' · $ '+tx(dU,usdN)):'—';
+  $('csDf').className=has?(dR===0&&dU===0?'ok':(dR<0||dU<0?'short':'over')):''; $('csOk').disabled=!has}
 async function closeShiftConfirm(){
   const d=$('hDate').value||today(),c=csCounted();
-  CC.sh.close={riel:numOf('csRiel'),usd:+$('csUsd').value||0,counted:c,expected:CC.expected,diff:c-CC.expected,note:$('csNote').value.trim(),ts:Date.now()};
+  CC.sh.close={riel:numOf('csRiel'),usd:+$('csUsd').value||0,counted:c,expected:CC.expected,diff:c-CC.expected,expR:CC.expR,expU:CC.expU,diffR:numOf('csRiel')-CC.expR,diffU:Math.round(((+$('csUsd').value||0)-CC.expU)*100)/100,note:$('csNote').value.trim(),ts:Date.now()};
   if(!CC.sh.openTs)CC.sh.openTs=CC.sh.close.ts; await putShift(CC.sh); closeM('mClose');
-  await printDaySummary(); syncNow(true); await exportCSV(d,d); setTimeout(exportBackup,800); await kvSet('lastBackup',Date.now());
+  await printDaySummary(); syncNow(true).then(async()=>{if((await kvGet('driveBkDay'))!==today())driveBackup(false)}); await exportCSV(d,d); setTimeout(exportBackup,800); await kvSet('lastBackup',Date.now());
   toast('បិទវេនរួច · '+$('csDf').textContent,4000);
 }
-async function shiftBlocks(d){const C=await cashCalc(d),cl=C.sh.close;const b=[{t:'dash'},...(C.sh.staff?[{t:'lr',l:'បុគ្គលិក',r:C.sh.staff,sz:16}]:[]),{t:'c',v:'សាច់ប្រាក់ក្នុងថត',sz:17,b:true},{t:'lr',l:'លុយដើម',r:fmt(C.float),sz:16},{t:'lr',l:'លក់សាច់ប្រាក់',r:fmt(C.cashSales),sz:16}];
+async function shiftBlocks(d){const C=await cashCalc(d),cl=C.sh.close;const b=[{t:'dash'},...(C.sh.staff?[{t:'lr',l:'បុគ្គលិក',r:C.sh.staff,sz:16}]:[]),{t:'c',v:'សាច់ប្រាក់ក្នុងថត',sz:17,b:true},{t:'lr',l:'លុយដើម',r:fmt(C.float),sz:16},{t:'lr',l:'លក់សាច់ប្រាក់ ៛',r:fmt(C.s.cashR),sz:16},{t:'lr',l:'លក់សាច់ប្រាក់ $',r:usdN(C.s.cashU),sz:16}];
   if(C.moveIn)b.push({t:'lr',l:'ដាក់ចូល',r:fmt(C.moveIn),sz:16}); if(C.moveOut)b.push({t:'lr',l:'ដកចេញ',r:'−'+fmt(C.moveOut),sz:16});
   C.sh.moves.forEach(m=>b.push({t:'small',v:(m.type==='out'?'− ':'+ ')+fmt(m.amt)+' · '+m.reason}));
-  b.push({t:'lr',l:'គួរមាន',r:fmt(C.expected),sz:18,b:true});
-  if(cl){b.push({t:'lr',l:'រាប់បាន',r:fmt(cl.counted),sz:18,b:true},{t:'lr',l:cl.diff===0?'ត្រូវគ្នា':(cl.diff>0?'លើស':'ខ្វះ'),r:(cl.diff<0?'−':'+')+fmt(Math.abs(cl.diff)),sz:20,b:true});if(cl.note)b.push({t:'small',v:'ចំណាំ ៖ '+cl.note})}
+  b.push({t:'lr',l:'គួរមាន ៛',r:fmt(C.expR),sz:18,b:true},{t:'lr',l:'គួរមាន $',r:usdN(C.expU),sz:18,b:true});
+  if(cl){const dR=cl.diffR??cl.diff,dU=cl.diffU||0,tx=(d,f)=>d===0?'ត្រូវ':(d>0?'លើស +':'ខ្វះ −')+f(Math.abs(d));b.push({t:'lr',l:'រាប់បាន ៛',r:fmt(+cl.riel||0),sz:18,b:true},{t:'lr',l:'រាប់បាន $',r:usdN(+cl.usd||0),sz:18,b:true},{t:'lr',l:'៛',r:tx(dR,fmt),sz:20,b:true},{t:'lr',l:'$',r:tx(dU,usdN),sz:20,b:true});if(cl.note)b.push({t:'small',v:'ចំណាំ ៖ '+cl.note})}
   return b}
-async function shiftSyncPayload(){const out=[];for(const d of [today(),addDays(today(),-1),addDays(today(),-2)]){const sh=await kvGet(shiftKey(d));if(sh&&sh.dirty){const C=await cashCalc(d);out.push({date:d,dev:sh.dev||S.dev,float:C.float,cashSales:C.cashSales,moveIn:C.moveIn,moveOut:C.moveOut,expected:C.expected,close:sh.close,openTs:sh.openTs,staff:sh.staff||'',sum:await daySumFull(d)})}}return out}
+async function shiftSyncPayload(){const out=[];for(const d of [today(),addDays(today(),-1),addDays(today(),-2)]){const sh=await kvGet(shiftKey(d));if(sh&&sh.dirty){const C=await cashCalc(d);out.push({date:d,dev:sh.dev||S.dev,float:C.float,cashSales:C.cashSales,moveIn:C.moveIn,moveOut:C.moveOut,expected:C.expected,expR:C.expR,expU:C.expU,close:sh.close,openTs:sh.openTs,staff:sh.staff||'',sum:await daySumFull(d)})}}return out}
 async function shiftSynced(dates){for(const d of dates){const sh=await kvGet(shiftKey(d));if(sh){sh.dirty=0;await kvSet(shiftKey(d),sh)}}}
 
 /* ================= PHASE 2 ================= */
+let LOYQ=[];
+/* ពិន្ទុ ៖ ផ្ញើជាប្រតិបត្តិការ (+/−) ទៅ Sheet · Sheet ជាអ្នកកាន់លេខពិត */
+function loyPend(p){const d={ds:0,dc:0,df:0,dsp:0};for(const o of LOYQ)if(o.ph===p){d.ds+=o.ds;d.dc+=o.dc;d.df+=o.df;d.dsp+=o.dsp}return d}
+function custFromServer(c){const p=normPhone(c.phone);if(p.length<8)return;const d=loyPend(p),l=CUST[p];CUST[p]={phone:p,name:(l&&l.dirty&&l.name)||c.name||(l&&l.name)||'',stamps:Math.max(0,(+c.stamps||0)+d.ds),cups:Math.max(0,(+c.cups||0)+d.dc),free:Math.max(0,(+c.free||0)+d.df),spent:Math.max(0,(+c.spent||0)+d.dsp),updatedAt:Math.max(+c.updatedAt||0,(l&&l.updatedAt)||0),...(l&&l.dirty?{dirty:1}:{})}}
 let CUST={}, CART_CUST=null, CART_FREE=false, CART_TG=null;
 let TGHELD=[];const TG_CLAIM=new Set();
 let STOCK=[], RECIPE={}, SLOG=[], TGQ=[], TGLIST=[], TG_HANDLED=[], TG_SEEN=new Set();
 const LOYN=()=>Math.max(2,+S.loyN||10);
-const normPhone=v=>String(v||'').replace(/[^0-9]/g,'').replace(/^855/,'0').slice(0,12);
+const normPhone=v=>{let p=String(v||'').replace(/[^0-9]/g,'').replace(/^855/,'0').replace(/^00+/,'0');if(/^[1-9]\d{7,8}$/.test(p))p='0'+p;return p.slice(0,12)};
 const maskPhone=p=>p?('***'+p.slice(-3)):'';
 async function p2Load(){
-  CUST=(await kvGet('cust'))||{}; STOCK=(await kvGet('stock'))||null; RECIPE=(await kvGet('recipes'))||null;
-  SLOG=(await kvGet('stocklog'))||[]; TGQ=(await kvGet('tgq'))||[]; TGHELD=((await kvGet('tgheld'))||[]).filter(o=>pkMin(o)>-180); TG_HANDLED=(await kvGet('tgHandled'))||[];
+  CUST=(await kvGet('cust'))||{};LOYQ=(await kvGet('loyq'))||[]; STOCK=(await kvGet('stock'))||null; RECIPE=(await kvGet('recipes'))||null;
+  SLOG=(await kvGet('stocklog'))||[]; TGQ=(await kvGet('tgq'))||[]; TGHELD=((await kvGet('tgheld'))||[]).map(tgNorm).filter(o=>pkMin(o)>-180); TG_HANDLED=(await kvGet('tgHandled'))||[];
   if(!STOCK){STOCK=DEFAULT_STOCK.map(x=>({...x}));await kvSet('stock',STOCK)}
   if(!RECIPE){RECIPE=JSON.parse(JSON.stringify(DEFAULT_RECIPE));await kvSet('recipes',RECIPE)}
   STOCK.forEach(s=>{if(s.bySize===undefined)s.bySize=!/កែវ|ដប|pcs|ថង់/.test(s.unit)});
@@ -1028,7 +1110,12 @@ const freeDisc=()=>(CART_FREE&&CART.length)?Math.max(...CART.map(l=>l.price)):0;
 function promoActive(d){d=d||new Date();if(!+S.promoOn||!S.promoFrom||!S.promoTo)return false;const t=pad(d.getHours())+':'+pad(d.getMinutes());return t>=S.promoFrom&&t<S.promoTo}
 function promoDisc(){if(!CART.length||!promoActive())return 0;const base=cartSub()-freeDisc(),cups=CART.reduce((a,l)=>a+l.qty,0)-(freeDisc()?1:0);if(base<=0||cups<=0)return 0;
   const v=S.promoType==='pct'?Math.round(base*(+S.promoAmt||0)/100/100)*100:(+S.promoAmt||0)*cups;return Math.max(0,Math.min(base,v))}
-function chdAmt(c,sub,cups){if(!c||!+c.on||!(+c.amt>0)||sub<=0)return 0;const v=c.type==='pct'?Math.round(sub*(+c.amt)/100/100)*100:c.type==='order'?+c.amt:(+c.amt)*cups;return Math.max(0,Math.min(sub,v))}
+function chWin(c,d=new Date()){if(!c)return false;const n=today(d)+'T'+nowTime(d);return (!c.from||n>=c.from)&&(!c.to||n<c.to)}
+function cdWhen(v){return v?dmy(v.slice(0,10))+' '+t12(v.slice(11,16)):''}
+function cdStatTxt(c){if(!c||!+c.on||!(+c.amt>0))return '<span style="color:#8A7A6A">⚪ បិទ</span>';const n=today()+'T'+nowTime();if(c.from&&n<c.from)return '<span style="color:#9A6B00">⏳ ចាប់ផ្តើម '+cdWhen(c.from)+'</span>';if(c.to&&n>=c.to)return '<span style="color:#B81F15">⛔ ផុតកំណត់ '+cdWhen(c.to)+'</span>';return '<span style="color:#2E7D32">🟢 កំពុងបញ្ចុះ'+(c.to?' · ដល់ '+cdWhen(c.to):' · គ្មានកំណត់ពេល')+'</span>'}
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&/^sCd[TW]/.test(e.target.id||''))cdStat()}));
+function cdStat(){const rd=k=>({on:+$('sCd'+k+'On').value,amt:+$('sCd'+k+'Amt').value||0,from:$('sCd'+k+'From').value,to:$('sCd'+k+'To').value});for(const k of ['T','W']){const e=$('cd'+k+'St');if(e)e.innerHTML=cdStatTxt(rd(k))}}
+function chdAmt(c,sub,cups){if(!c||!+c.on||!(+c.amt>0)||sub<=0||!chWin(c))return 0;const v=c.type==='pct'?Math.round(sub*(+c.amt)/100/100)*100:c.type==='order'?+c.amt:(+c.amt)*cups;return Math.max(0,Math.min(sub,v))}
 function chDisc(){if(!CART.length)return 0;const base=cartSub()-freeDisc(),cups=CART.reduce((a,l)=>a+l.qty,0)-(freeDisc()?1:0);if(base<=0||cups<=0)return 0;return chdAmt(CART_TG?S.cdT:S.cdW,base,cups)}
 function bestDisc(){if(CART_TG&&CART_TG.fix!=null&&CART.length){const a=Math.max(0,cartSub()-freeDisc()-CART_TG.fix);return a?{k:'ch',a}:{k:'',a:0}}const h=promoDisc(),c=chDisc();if(!h&&!c)return{k:'',a:0};return c>=h?{k:'ch',a:c}:{k:'hh',a:h}}
 function chdLabel(c){return c&&c.type==='pct'?(+c.amt)+'%':fmt(+(c&&c.amt)||0)+(c&&c.type==='cup'?'/កែវ':'')}
@@ -1046,15 +1133,19 @@ function renderCartExtra(){
 }
 
 /* ---------- loyalty ---------- */
-function openCust(){$('cuPhone').value=CART_CUST||'';$('cuName').value='';cuLook();openM('mCust');setTimeout(()=>$('cuPhone').focus(),50)}
-function cuLook(){
+let CU_T=0,CU_SRC='';
+async function custRefresh(p){if(!S.url||!navigator.onLine||normPhone(p).length<8)return false;try{const j=await Promise.race([api('GET',{action:'customer',key:S.key,phone:normPhone(p)}),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),4000))]);if(j.customer){custFromServer(j.customer);await kvSet('cust',CUST);return true}}catch(e){}return false}
+function openCust(){CU_SRC='';$('cuPhone').value=CART_CUST||'';$('cuName').value='';cuLook();openM('mCust');setTimeout(()=>$('cuPhone').focus(),50)}
+function cuLook(live){
   const p=normPhone($('cuPhone').value),c=CUST[p],N=LOYN();
+  const net=!!(S.url&&navigator.onLine);if(live!==false&&p.length>=8&&net){clearTimeout(CU_T);CU_SRC='wait';CU_T=setTimeout(async()=>{if(normPhone($('cuPhone').value)!==p)return;const ok=await custRefresh(p);CU_SRC=ok?'ok':(CUST[p]?'local':'none');if(normPhone($('cuPhone').value)===p)cuLook(false)},350)}
+  const srcTxt=p.length<8?'':CU_SRC==='wait'&&net?'<div class="cusrc">⏳ កំពុងពិនិត្យពិន្ទុពី Google Sheet…</div>':CU_SRC==='ok'?'<div class="cusrc ok">✓ ពិន្ទុរួម ៖ ហាង + Telegram (ថ្មីបំផុត)</div>':!net?'<div class="cusrc">⚠ គ្មានអ៊ីនធឺណិត · បង្ហាញពិន្ទុក្នុងថេប្លេត</div>':'';
   if(c&&!$('cuName').value)$('cuName').value=c.name||'';
   const st=c?c.stamps:0,freeN=Math.floor(st/N),cur=(freeN&&st%N===0)?N:st%N;
   $('cuInfo').innerHTML=p.length<8?'<span class="hint">បញ្ចូលលេខទូរស័ព្ទភ្ញៀវ (យ៉ាងតិច ៨ ខ្ទង់)</span>':
     (c?`<b>${esc(c.name||'សមាជិក')}</b> · ទិញសរុប ${c.cups} កែវ`:'<b>សមាជិកថ្មី</b> · ចុះឈ្មោះដោយស្វ័យប្រវត្តិ')+
     `<div class="stamps">${Array.from({length:N},(_,i)=>`<i class="${i<cur?'on':''}"></i>`).join('')}</div>`+
-    (freeN?`<div class="freeok">🎁 មានកែវឥតគិតថ្លៃ ${freeN}</div>`:`<div class="hint">នៅសល់ ${N-cur} កែវ ទៀតទទួលបាន ១ កែវឥតគិតថ្លៃ</div>`);
+    (freeN?`<div class="freeok">🎁 មានកែវឥតគិតថ្លៃ ${freeN}</div>`:`<div class="hint">នៅសល់ ${N-cur} កែវ ទៀតទទួលបាន ១ កែវឥតគិតថ្លៃ</div>`)+srcTxt;
   $('cuFree').style.display=freeN?'':'none'; $('cuOk').disabled=p.length<8;
 }
 async function cuAttach(free){
@@ -1069,7 +1160,8 @@ function applyLoyalty(o,sign){
   if(!o.cust)return; const c=CUST[o.cust]; if(!c)return; const N=o.loyN||LOYN();
   const earned=o.qty-(o.free?1:0);
   c.stamps=Math.max(0,c.stamps+sign*(earned-(o.free?N:0))); c.cups+=sign*o.qty; c.free+=sign*(o.free?1:0); c.spent+=sign*o.total;
-  c.updatedAt=Date.now(); c.dirty=1; o.stampsAfter=c.stamps;
+  c.updatedAt=Date.now(); o.stampsAfter=c.stamps;
+  LOYQ.push({id:o.id+':'+(sign>0?'+':'-')+':'+Date.now().toString(36),ph:o.cust,ds:sign*(earned-(o.free?N:0)),dc:sign*o.qty,df:sign*(o.free?1:0),dsp:sign*o.total,name:c.name||'',src:o.tg?'telegram':'pos'});kvSet('loyq',LOYQ);
 }
 
 /* ---------- stock ---------- */
@@ -1099,7 +1191,7 @@ function drawStock(){
       <td><input type="checkbox" ${s.bySugar?'checked':''} onchange="STOCK[${i}].bySugar=this.checked;saveStockKV()" style="width:22px;height:22px"></td><td><input type="checkbox" ${s.bySize!==false?'checked':''} onchange="STOCK[${i}].bySize=this.checked;saveStockKV()" style="width:22px;height:22px"></td>
       <td style="white-space:nowrap"><input id="sa${i}" inputmode="decimal" placeholder="0" style="width:80px;padding:6px 8px"> <button class="sbtn" onclick="stMove(${i},'in')">+ ទទួល</button> <button class="sbtn" onclick="stMove(${i},'count')">= រាប់</button> <button class="sbtn" onclick="stMove(${i},'waste')">− ខូច</button></td>
       <td><button class="sbtn" onclick="stDel(${i})">✕</button></td></tr>`).join('')+`</tbody></table></div>
-    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sbtn" onclick="stAdd()">＋ បន្ថែមវត្ថុធាតុ</button><button class="sbtn" onclick="stCSV()">⬇ ស្តុក (CSV)</button></div>`;
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sbtn" onclick="stAdd()">＋ បន្ថែមវត្ថុធាតុ</button><button class="sbtn" onclick="stCSV()">⬇ ស្តុក (CSV)</button><button class="sbtn" onclick="impTemplate()">⬇ Excel (ស្តុក · រូបមន្ត)</button><label class="sbtn" style="cursor:pointer">⬆ Import ពី Excel<input type="file" accept=".xlsx" style="display:none" onchange="impPick(this)"></label></div>`;
   } else if(STAB==='recipe'){
     if(!SREC||!menu.find(m=>m.id===SREC))SREC=menu[0]&&menu[0].id;
     const rec=RECIPE[SREC]||[],cm=canMake(SREC);
@@ -1113,7 +1205,7 @@ function drawStock(){
   } else if(STAB==='count'){ box.innerHTML=cntHTML();cntRow();
   } else {
     box.innerHTML=`<div style="max-height:56vh;overflow:auto;border:1.5px solid var(--line);border-radius:12px;background:#fff"><table><thead><tr><th>ពេល</th><th>វត្ថុធាតុ</th><th>ប្រភេទ</th><th>ចំនួន</th><th>នៅសល់ក្រោយ</th></tr></thead><tbody>`+
-    SLOG.slice(-150).reverse().map(l=>`<tr><td>${new Date(l.ts).toLocaleString()}</td><td>${esc(l.name)}</td><td>${l.type==='in'?'ទទួល':l.type==='waste'?'ខូច/បោះចោល':'រាប់'}</td><td>${l.type==='in'?'+':''}${l.amt}${l.cost?' <span class="hint">('+fmt(l.cost)+')</span>':''}${l.adj?' <span class="hint" style="color:'+(l.adj<0?'var(--red)':'var(--ok)')+'">('+(l.adj>0?'+':'')+fmt(l.adj)+')</span>':''}</td><td>${l.after}</td></tr>`).join('')+`</tbody></table></div>`;
+    SLOG.slice(-150).reverse().map(l=>`<tr><td>${dtStr(l.ts)}</td><td>${esc(l.name)}</td><td>${l.type==='in'?'ទទួល':l.type==='waste'?'ខូច/បោះចោល':'រាប់'}</td><td>${l.type==='in'?'+':''}${l.amt}${l.cost?' <span class="hint">('+fmt(l.cost)+')</span>':''}${l.adj?' <span class="hint" style="color:'+(l.adj<0?'var(--red)':'var(--ok)')+'">('+(l.adj>0?'+':'')+fmt(l.adj)+')</span>':''}</td><td>${l.after}</td></tr>`).join('')+`</tbody></table></div>`;
   }
 }
 async function stMove(i,type){
@@ -1155,7 +1247,7 @@ async function tgPoll(){
   if(!+S.tgOn||!S.url||!navigator.onLine)return renderTgBtn();
   try{const j=await api('GET',{action:'tg',key:S.key});
     const skip=new Set([...TG_HANDLED,...TGQ.map(x=>x.id)]);
-    TGLIST=(j.orders||[]).filter(o=>!skip.has(o.id));
+    TGLIST=(j.orders||[]).filter(o=>!skip.has(o.id)).map(tgNorm);
     const fresh=TGLIST.filter(o=>!TG_SEEN.has(o.id)); fresh.forEach(o=>TG_SEEN.add(o.id));
     if(fresh.length){beep();toast('📩 កម្មង់ថ្មីពី Telegram ៖ '+fresh.map(o=>o.id).join(', ')+(fresh.some(o=>o.pay)?' (រង់ចាំភ្ញៀវបង់)':''),4000)}
     const cl=TGLIST.filter(o=>o.pay&&o.claim&&!TG_CLAIM.has(o.id));cl.forEach(o=>TG_CLAIM.add(o.id));
@@ -1166,12 +1258,12 @@ async function tgPoll(){
 function openTg(){drawTg();openM('mTg')}
 function drawTg(){
   const P=TGLIST.filter(o=>o.pay).sort((a,b)=>(b.claim?1:0)-(a.claim?1:0)||a.until-b.until),L=TGLIST.filter(o=>!o.pay).sort((a,b)=>pkMin(a)-pkMin(b)),H=TGHELD.slice().sort((a,b)=>pkMin(a)-pkMin(b));
-  $('tgList').innerHTML=(P.length?'<div class="tgsec">💳 រង់ចាំបង់ប្រាក់ (មិនទាន់ធ្វើ)</div>':'')+P.map(o=>{const left=Math.ceil((o.until-Date.now())/60000);return `<div class="tgc ${o.claim?'claim':'wait'}"><div class="tgh"><b>${esc(o.id)}</b> · ${esc(o.time)} · ${esc(o.name)} ${esc(o.username)} ${pkBadge(o)}<span style="flex:1"></span><b style="font-size:19px">${fmt(o.total)}</b></div>
+  $('tgList').innerHTML=(P.length?'<div class="tgsec">💳 រង់ចាំបង់ប្រាក់ (មិនទាន់ធ្វើ)</div>':'')+P.map(o=>{const left=Math.ceil((o.until-Date.now())/60000);return `<div class="tgc ${o.claim?'claim':'wait'}"><div class="tgh"><b style="font-size:20px">${esc(o.id)}</b> ${pkBadge(o)}<span style="flex:1"></span><b style="font-size:19px">${fmt(o.total)}</b></div>${tgMeta(o)}
     <div class="pst">${o.claim?'💸 ភ្ញៀវថាបានបង់ហើយ → ពិនិត្យសារប្រាក់ចូល ABA ('+fmt(o.total)+')':'⏳ រង់ចាំភ្ញៀវបង់'+(o.until?' · នៅសល់ '+Math.max(0,left)+' នាទី':'')}</div>
     <div>${o.items.map(i=>`• ${esc(i.name)} ×${i.qty}${optLabel(i)?' <span class="hint">('+esc(optLabel(i))+')</span>':''}`).join('<br>')}</div>
-    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ${o.claim?'red':'dark'}" style="flex:1;padding:12px" onclick="tgPayOk('${esc(o.id)}',this)">✓ លុយចូលហើយ${pkMin(o)>15?' · រួចម៉ោង '+esc(o.pickup):' · ធ្វើឥឡូវ'}</button><button class="btn ghost" style="padding:12px 16px" onclick="tgNoPay('${esc(o.id)}',this)">✕ មិនឃើញលុយ</button></div></div>`}).join('')+(L.length?'<div class="tgsec">កម្មង់ថ្មី</div>':'')+L.map(o=>`<div class="tgc"><div class="tgh"><b>${esc(o.id)}</b> · ${esc(o.time)} · ${esc(o.name)} ${esc(o.username)} ${pkBadge(o)}<span style="flex:1"></span><b>${fmt(o.total)}</b></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ${o.claim?'red':'dark'}" style="flex:1;padding:12px" onclick="tgPayOk('${esc(o.id)}',this)">✓ លុយចូលហើយ${pkMin(o)>15?' · រួចម៉ោង '+esc(t12(o.pickup)):' · ធ្វើឥឡូវ'}</button><button class="btn ghost" style="padding:12px 16px" onclick="tgNoPay('${esc(o.id)}',this)">✕ មិនឃើញលុយ</button></div></div>`}).join('')+(L.length?'<div class="tgsec">កម្មង់ថ្មី</div>':'')+L.map(o=>`<div class="tgc"><div class="tgh"><b style="font-size:20px">${esc(o.id)}</b> ${pkBadge(o)}<span style="flex:1"></span><b style="font-size:19px">${fmt(o.total)}</b></div>${tgMeta(o)}
     <div>${o.items.map(i=>`• ${esc(i.name)} ×${i.qty}${optLabel(i)?' <span class="hint">('+esc(optLabel(i))+')</span>':''}`).join('<br>')}</div>
-    <div style="display:flex;gap:8px;margin-top:8px">${pkMin(o)>15?`<button class="btn red" style="flex:1;padding:12px" onclick="tgHold('${esc(o.id)}')">✓ ទទួល · រួចម៉ោង ${esc(o.pickup)}</button>`:`<button class="btn red" style="flex:1;padding:12px" onclick="tgAccept('${esc(o.id)}')">✓ ទទួល · ដាក់ក្នុងកន្ត្រក</button>`}<button class="btn ghost" style="padding:12px 16px" id="rj_${esc(o.id)}" onclick="tgReject('${esc(o.id)}',this)">✕ បដិសេធ</button></div></div>`).join('')+
+    <div style="display:flex;gap:8px;margin-top:8px">${pkMin(o)>15?`<button class="btn red" style="flex:1;padding:12px" onclick="tgHold('${esc(o.id)}')">✓ ទទួល · រួចម៉ោង ${esc(t12(o.pickup))}</button>`:`<button class="btn red" style="flex:1;padding:12px" onclick="tgAccept('${esc(o.id)}')">✓ ទទួល · ដាក់ក្នុងកន្ត្រក</button>`}<button class="btn ghost" style="padding:12px 16px" id="rj_${esc(o.id)}" onclick="tgReject('${esc(o.id)}',this)">✕ បដិសេធ</button></div></div>`).join('')+
   (H.length?'<div class="tgsec">បានទទួល · រង់ចាំធ្វើតាមម៉ោង</div>':'')+H.map(o=>`<div class="tgc"><div class="tgh"><b>${esc(o.id)}</b> · ${esc(o.name)} ${esc(o.username)} ${pkBadge(o)}<span style="flex:1"></span><b>${fmt(o.total)}</b></div>
     <div>${o.items.map(i=>`• ${esc(i.name)} ×${i.qty}${optLabel(i)?' <span class="hint">('+esc(optLabel(i))+')</span>':''}`).join('<br>')}</div>
     <div style="display:flex;gap:8px;margin-top:8px"><button class="btn dark" style="flex:1;padding:12px" onclick="tgFromHeld('${esc(o.id)}')">${o.paid?'☕ ធ្វើ · ✅ បានបង់ហើយ':'☕ ធ្វើ · ដាក់ក្នុងកន្ត្រក'}</button><button class="btn ghost" style="padding:12px 16px" onclick="tgNoShow('${esc(o.id)}',this)">✕ ភ្ញៀវមិនមក</button></div></div>`).join('')+
@@ -1189,7 +1281,7 @@ async function tgToCart(o){
   CART=[];CART_CUST=null;CART_FREE=false;
   for(const i of o.items){const m=(ALLMENU||MENU).find(x=>x.id===i.id)||{id:i.id,name:i.name,price:i.price};const ad=(i.adds||[]).map(a=>({id:String(a.id),name:String(a.name),price:+a.price||0}));addLine({...m,name:i.name,price:+i.price-ad.reduce((a,x)=>a+x.price,0)},i.sugar||'',i.ice||'',+i.qty||1,{size:i.size||'',sizeP:0,sizeK:+i.k||1,adds:ad})}
   CART_TG={id:o.id,name:o.name};
-  if(+S.loyOn&&o.phone){const p=normPhone(o.phone);if(p.length>=8){if(!CUST[p]){CUST[p]={phone:p,name:o.name||'',stamps:0,cups:0,free:0,spent:0,updatedAt:Date.now(),dirty:1};await kvSet('cust',CUST)}CART_CUST=p;renderCart()}}
+  if(+S.loyOn&&o.phone){const p=normPhone(o.phone);if(p.length>=8){await custRefresh(p);if(!CUST[p]){CUST[p]={phone:p,name:o.name||'',stamps:0,cups:0,free:0,spent:0,updatedAt:Date.now(),dirty:1};await kvSet('cust',CUST)}CART_CUST=p;renderCart()}}
   return true;
 }
 async function tgReject(id,btn){
@@ -1229,8 +1321,10 @@ async function imgSyncPayload(){
 }
 async function syncExtras(){
   if(!S.url||!navigator.onLine)return;
+  {const tgt=S.url+'|'+S.key,last=await kvGet('cfgSentAt')||0;if((await kvGet('cfgTarget'))!==tgt||Date.now()-last>6*3600e3){for(const k of ['addonsSent','appUrlSent','chdSent','loyNSent','paySent','shopInfoSent'])await kvSet(k,null);await kvSet('cfgTarget',tgt);await kvSet('cfgSentAt',Date.now())}}
   const body={key:S.key,dev:S.dev,orders:[]};let any=false;
-  const dc=Object.values(CUST).filter(c=>c.dirty);if(dc.length){body.customers=dc.map(c=>({...c,dirty:undefined}));any=true}
+  const v2=await kvGet('loyV2'),dc=Object.values(CUST).filter(c=>c.dirty);if(dc.length){body.customers=dc.map(c=>v2?{phone:c.phone,name:c.name||'',v:2}:{...c,dirty:undefined});any=true}
+  const lq=LOYQ.slice(0,300);if(lq.length){body.loyOps=lq;any=true}
   const sd=await kvGet('stockDirty'),nl=SLOG.filter(l=>!l.synced);if(sd||nl.length){body.stock=STOCK.map(s=>({id:s.id,name:s.name,unit:s.unit,qty:s.qty,low:s.low,packPrice:+s.packPrice||0,packSize:+s.packSize||0,avgCost:+s.avgCost||0}));body.stocklog=nl;any=true}
   if(TGQ.length){body.tg=TGQ.slice();any=true}
   const shp=await shiftSyncPayload();if(shp.length){body.shifts=shp;any=true}
@@ -1238,7 +1332,7 @@ async function syncExtras(){
   const au=appBaseUrl();if(au&&(await kvGet('appUrlSent'))!==au){body.appUrl=au;any=true}
   const adSig=JSON.stringify(ADDONS.map(a=>[a.id,a.name,+a.price||0]));if((await kvGet('addonsSent'))!==adSig){body.addons=ADDONS.map(a=>({id:a.id,name:a.name,price:+a.price||0}));any=true}
   const ln=String(LOYN());if((await kvGet('loyNSent'))!==ln){body.loyN=+ln;any=true}
-  const cdT=S.cdT||{on:0},cdSig=JSON.stringify([+cdT.on||0,+cdT.amt||0,cdT.type||'pct']);if((await kvGet('chdSent'))!==cdSig){body.chd={t:{on:+cdT.on||0,amt:+cdT.amt||0,type:cdT.type||'pct'}};any=true}
+  const cdT=S.cdT||{on:0},cdSig=JSON.stringify([+cdT.on||0,+cdT.amt||0,cdT.type||'pct',cdT.from||'',cdT.to||'']);if((await kvGet('chdSent'))!==cdSig){body.chd={t:{on:+cdT.on||0,amt:+cdT.amt||0,type:cdT.type||'pct',from:cdT.from||'',to:cdT.to||''}};any=true}
   const pc=payCfgLocal(),pSig=JSON.stringify(pc);if((await kvGet('paySent'))!==pSig){body.pay=pc||{};any=true}
   const fS=FIN.sup.filter(x=>x.dirty).concat(FIN.supDel||[]),fB=FIN.bills.filter(x=>x.dirty),fR=!!FIN.recDirty;if(fS.length||fB.length||fR){body.fin={sup:fS.map(x=>({...x,dirty:undefined})),bills:fB.map(x=>({...x,dirty:undefined}))};if(fR)body.fin.rec=FIN.rec;any=true}
   const cU=COUNTS.filter(c=>!c.synced);if(cU.length){body.counts=cU.map(c=>({...c,synced:undefined}));any=true}
@@ -1253,7 +1347,9 @@ async function syncExtras(){
     if(j.shopInfo)await kvSet('shopInfoSent',siSig);
     await kvSet('lastSyncOk',Date.now());if(j.ownerN!==undefined)await kvSet('ownerN',j.ownerN);
     if(j.finImg){let n=0;for(const [id,url] of Object.entries(j.finImg)){const b=FIN.bills.find(x=>x.id===id);if(b&&url){b.img=url;b.imgUp=1;b.updatedAt=Date.now();b.dirty=1;n++}}if(n){await finSave();setTimeout(()=>syncExtras(),300)}}
-    if(j.customers){const ok=new Set(j.customers);dc.forEach(c=>{if(ok.has(c.phone)&&CUST[c.phone]&&CUST[c.phone].updatedAt===c.updatedAt)delete CUST[c.phone].dirty});await kvSet('cust',CUST)}
+    if(j.customers){const ok=new Set(j.customers);dc.forEach(c=>{if(ok.has(c.phone)&&CUST[c.phone]&&(v2?CUST[c.phone].name===c.name:CUST[c.phone].updatedAt===c.updatedAt))delete CUST[c.phone].dirty});if(!v2)await kvSet('loyV2',1);await kvSet('cust',CUST)}
+    if(j.loy){const ok=new Set(j.loy.done||[]);LOYQ=LOYQ.filter(o=>!ok.has(o.id));await kvSet('loyq',LOYQ);(j.loy.cust||[]).forEach(custFromServer);await kvSet('cust',CUST)}
+    else if(lq.length&&!j.loy)lastSyncErr='Code.gs មិនទាន់ Update (ពិន្ទុសមាជិក) · សូម Deploy កំណែថ្មី';
     if(j.stock){nl.forEach(l=>l.synced=1);await kvSet('stocklog',SLOG);await kvSet('stockDirty',0)}
     if(j.shifts)await shiftSynced(j.shifts);
     if(j.imgs){const sg=(await kvGet('imgSig'))||{};j.imgs.forEach(id=>{if(im.sig[id]===undefined)return;if(im.sig[id])sg[id]=im.sig[id];else delete sg[id]});await kvSet('imgSig',sg)}
@@ -1268,7 +1364,8 @@ async function syncExtras(){
 async function pullCustomers(){
   if(!S.url||!navigator.onLine)return;
   try{const j=await api('GET',{action:'customers',key:S.key});let ch=0;
-    for(const c of j.customers||[]){const p=normPhone(c.phone);if(!p)continue;const l=CUST[p];if(!l||(!l.dirty&&(+c.updatedAt||0)>(l.updatedAt||0))){CUST[p]={phone:p,name:c.name,stamps:+c.stamps||0,cups:+c.cups||0,free:+c.free||0,spent:+c.spent||0,updatedAt:+c.updatedAt||0};ch++}}
+    if(!(await kvGet('loyV2'))&&Object.values(CUST).some(c=>c.dirty))return;
+    for(const c of j.customers||[]){custFromServer(c);ch++}
     if(ch)await kvSet('cust',CUST);
   }catch(e){}
 }
@@ -2614,14 +2711,15 @@ async function plCalc(mon){const os=(await ordersRange(mon+'-01',mon+'-31')).fil
   const est=ex.filter(b=>b.est).length,opex=ex.reduce((a,b)=>a+(+b.total||0),0),gross=sales-cogs-waste+cnt,net=gross-opex;
   const buys=FIN.bills.filter(b=>!b.del&&b.kind==='buy'&&b.month===mon).reduce((a,b)=>a+(+b.total||0),0);
   const out={cash:0,aba:0,other:0};FIN.bills.filter(b=>!b.del).forEach(b=>(b.pays||[]).forEach(p=>{if(String(p.date).slice(0,7)===mon)out[p.m in out?p.m:'other']+=+p.amt||0}));
-  return {mon,orders:os.length,cups,sales,cogs,waste,cnt,gross,opex,cats,net,miss,buys,out,est}}
+  const dT=os.filter(o=>oCh(o)==='tg').reduce((a,o)=>a+(+o.chd||0),0),dW=os.filter(o=>oCh(o)!=='tg').reduce((a,o)=>a+(+o.chd||0),0),dH=os.reduce((a,o)=>a+(+o.promo||0),0),dAll=os.reduce((a,o)=>a+(+o.discount||0),0),disc={all:dAll,tg:dT,walk:dW,hh:dH,free:Math.max(0,dAll-dT-dW-dH)};
+  return {mon,orders:os.length,cups,sales,cogs,waste,cnt,gross,opex,cats,net,miss,buys,out,est,disc}}
 async function plHTML(){const p=await plCalc(FMON),pc=(a)=>p.sales?' <span class="hint">('+Math.round(a/p.sales*100)+'%)</span>':'';
   const owe=FIN.bills.filter(b=>!b.del&&fSt(b)!=='paid'),oweT=owe.reduce((a,b)=>a+fBal(b),0),late=owe.filter(b=>fLate(b)>0);
   const months=[];{const d=new Date(FMON+'-15T12:00:00');for(let i=5;i>=0;i--){const t=new Date(d);t.setMonth(t.getMonth()-i);months.push(today(t).slice(0,7))}}
   const hist=[];for(const m of months)hist.push(await plCalc(m));
   const row=(l,v,o={})=>`<tr${o.b?' class="plb"':''}><td>${o.ind?'&nbsp;&nbsp;&nbsp;':''}${l}</td><td style="text-align:right;${o.c?'color:'+o.c:''}">${v}</td></tr>`;
   return `<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:14px"><div><table class="pl"><tbody>`+
-   row('💰 លក់សរុប <span class="hint">('+p.orders+' កម្មង់ · '+p.cups+' កែវ)</span>',fmt(p.sales),{b:1})+
+   row('💰 លក់សរុប <span class="hint">('+p.orders+' កម្មង់ · '+p.cups+' កែវ)</span>',fmt(p.sales),{b:1})+(p.disc&&p.disc.all?row('<span class="hint">ℹ️ បញ្ចុះតម្លៃ (បានដកពីលក់រួច) ៖ Telegram '+fmt(p.disc.tg)+' · មកហាង '+fmt(p.disc.walk)+' · តាមម៉ោង '+fmt(p.disc.hh)+' · កែវឥតគិតថ្លៃ '+fmt(p.disc.free)+'</span>','<span class="hint">−'+fmt(p.disc.all)+'</span>',{ind:1}):'')+
    row('− ដើមទុនផលិត (COGS)','−'+fmt(p.cogs)+pc(p.cogs),{ind:1})+(p.waste?row('− ខូចខាត · បោះចោល','−'+fmt(p.waste)+pc(p.waste),{ind:1}):'')+(p.cnt?row(p.cnt<0?'− ខ្វះពេលរាប់ស្តុក':'+ លើសពេលរាប់ស្តុក',(p.cnt<0?'−':'+')+fmt(Math.abs(p.cnt))+pc(Math.abs(p.cnt)),{ind:1,c:p.cnt<0?'var(--red)':''}):'')+
    row('= ចំណេញដុល (Gross profit)',fmt(p.gross)+pc(p.gross),{b:1,c:p.gross>=0?'var(--ok)':'var(--red)'})+
    Object.entries(p.cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>row('− '+esc(k),'−'+fmt(v)+pc(v),{ind:1})).join('')+
@@ -2901,7 +2999,7 @@ async function openMgr(){openM('mMgr');await drawMgr()}
 const mgCard=(k,ic,t,h,cls)=>`<button class="mg-card ${cls||''}" onclick="mgrGo('${k}')"><span class="mg-ic">${ic}</span><span><b>${t}</b><small>${h}</small></span></button>`;
 function mgAgo(ts){if(!ts)return '';const d=Math.floor((Date.now()-ts)/864e5);return d<=0?'ថ្ងៃនេះ':d===1?'ម្សិលមិញ':d+' ថ្ងៃមុន'}
 async function drawMgr(){const B=$('mgBody');if(!B)return;const mon=today().slice(0,7);
-  const [td,pl,L,lastBk]=await Promise.all([daySummary(today()),plCalc(mon),readyList(),kvGet('lastBackup')]);
+  const [td,pl,L,lastBk0,dbk]=await Promise.all([daySummary(today()),plCalc(mon),readyList(),kvGet('lastBackup'),kvGet('driveBk')]);const lastBk=Math.max(+lastBk0||0,+(dbk&&dbk.at)||0)||0;
   const a=mgrAlerts(),bills=FIN.bills||[],owe=bills.filter(b=>!b.del&&fSt(b)!=='paid').reduce((x,b)=>x+fBal(b),0);
   const nOk=L.filter(x=>x.ok).length,lc=COUNTS.length?COUNTS[COUNTS.length-1]:null,cntMon=lc&&lc.month===mon;
   const exp=bills.filter(b=>!b.del&&b.kind==='exp'&&b.month===mon).reduce((x,b)=>x+(+b.total||0),0);
@@ -2927,12 +3025,12 @@ async function drawMgr(){const B=$('mgBody');if(!B)return;const mon=today().slic
   <div class="mg-sec">ប្រព័ន្ធ</div><div class="mg-grid">
     ${mgCard('set','⚙️','ការកំណត់','ត្រៀមបើកលក់ '+nOk+'/'+L.length,nOk<L.length?'warn':'ok')}
     ${mgCard('sup','👥','អ្នកផ្គត់ផ្គង់',(FIN.sup||[]).length+' នាក់')}
-    ${mgCard('bk','💾','Backup ទិន្នន័យ',lastBk?'ចុងក្រោយ ៖ '+mgAgo(lastBk):'មិនទាន់ធ្លាប់ Backup',lastBk&&Date.now()-lastBk<35*864e5?'ok':'warn')}
+    ${mgCard('bk','💾','Backup · Import',(dbk&&dbk.at?'☁️ Drive '+mgAgo(dbk.at):lastBk?'ចុងក្រោយ ៖ '+mgAgo(lastBk):'មិនទាន់ធ្លាប់ Backup')+' · 📥 Excel',lastBk&&Date.now()-lastBk<2*864e5?'ok':'warn')}
   </div>`}
 async function mgrGo(k){
   if(k==='rep')return openReport();
   if(k==='set')return openSettings();
-  if(k==='bk'){await exportBackup();return drawMgr()}
+  if(k==='bk'){closeM('mMgr');openSettings();setTimeout(()=>{const d=document.querySelector('#mSet details.acc[data-k="៤"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}},120);return}
   if(['stock','count','recipe','cost'].includes(k)){openStock();if(k!=='stock')stTab(k);return}
   await openFin();finTab(k)}
 /* ================= v3.2 ៖ ដើមទុន · ខូចខាត · បញ្ចុះម៉ោង · បុគ្គលិក · ម៉ោងមកយក · KHQR ================= */
@@ -2958,7 +3056,7 @@ function costHTML(){
   `</tbody></table><div class="hint" style="padding:6px 10px">* ខ្វះថ្លៃទិញវត្ថុធាតុខ្លះ</div></div></div>`}
 async function daySumFull(d){const s=await daySummary(d);let cost=0,miss=0;s.paid.forEach(o=>{const c=o.cost!=null?{c:+o.cost,miss:+o.costMiss||0}:orderCost(o);cost+=c.c;if(c.miss)miss++});
   const waste=SLOG.filter(l=>l.type==='waste'&&today(new Date(l.ts))===d).reduce((a,l)=>a+(+l.cost||0),0);
-  return {total:s.total,orders:s.paid.length,cups:s.cups,walkN:s.ch.wN,walkT:s.ch.wT,tgN:s.ch.tN,tgT:s.ch.tT,cash:s.cash,khqr:s.khqr,cost:Math.round(cost),profit:Math.round(s.total-cost-waste),waste,missing:miss,promo:s.paid.reduce((a,o)=>a+(+o.promo||0),0),chdT:s.paid.filter(o=>oCh(o)==='tg').reduce((a,o)=>a+(+o.chd||0),0),chdW:s.paid.filter(o=>oCh(o)!=='tg').reduce((a,o)=>a+(+o.chd||0),0),
+  return {total:s.total,orders:s.paid.length,cups:s.cups,walkN:s.ch.wN,walkT:s.ch.wT,tgN:s.ch.tN,tgT:s.ch.tT,cash:s.cash,khqr:s.khqr,cashR:s.cashR,cashU:s.cashU,khqrR:s.khqrR,khqrU:s.khqrU,cost:Math.round(cost),profit:Math.round(s.total-cost-waste),waste,missing:miss,promo:s.paid.reduce((a,o)=>a+(+o.promo||0),0),chdT:s.paid.filter(o=>oCh(o)==='tg').reduce((a,o)=>a+(+o.chd||0),0),chdW:s.paid.filter(o=>oCh(o)!=='tg').reduce((a,o)=>a+(+o.chd||0),0),
     top:Object.entries(s.items).sort((a,b)=>b[1]-a[1]).slice(0,3),low:lowList().map(x=>x.name).slice(0,8)}}
 async function staffChips(){const L=(await kvGet('staffNames'))||[];$('ssStaffChips').innerHTML=L.map(n=>`<button class="ob sm" onclick="$('ssStaff').value=this.textContent">${esc(n)}</button>`).join('')}
 async function ownerTest(){if(!S.url){toast('សូមដាក់ URL របស់ Apps Script ក្នុងការកំណត់');return}
@@ -2966,9 +3064,10 @@ async function ownerTest(){if(!S.url){toast('សូមដាក់ URL របស
     toast(j.owner?'📨 បានផ្ញើទៅម្ចាស់ '+j.owner+' នាក់ ✓':'មិនទាន់មានម្ចាស់ ៖ ផ្ញើ /owner SECRET ទៅ Bot ជាមុនសិន',5000)}catch(e){toast('ផ្ញើមិនបាន ៖ '+e.message,4000)}}
 /* pickup time (Telegram pre-order) */
 function pkMin(o){if(!o||!o.pickup||o.pickup==='now')return 0;const t=new Date((o.date||today())+'T'+o.pickup+':00');return isNaN(t)?0:Math.round((t-Date.now())/60000)}
-function pkBadge(o){if(!o.pickup||o.pickup==='now')return '<span class="pk soon">⏰ ឥឡូវ</span>';const m=pkMin(o);return `<span class="pk ${m<=10?'soon':''}">⏰ ${esc(o.pickup)}${m>0?' · '+m+' នាទីទៀត':''}</span>`}
+function pkBadge(o){if(!o.pickup||o.pickup==='now')return '<span class="pk soon">⏰ ឥឡូវ</span>';const m=pkMin(o);return `<span class="pk ${m<=10?'soon':''}">⏰ ${esc(t12(o.pickup))}${m>0?' · '+(m>=60?Math.floor(m/60)+' ម៉ោង '+(m%60?m%60+' នាទី':'')+'ទៀត':m+' នាទីទៀត'):''}</span>`}
+function tgMeta(o){return `<div class="tgm">📅 ${esc(dmy(o.date))} · 🕐 ${esc(t12(o.time))}${o.name||o.username?' · 👤 '+esc(o.name||'')+' '+esc(o.username||''):''}</div>`}
 async function tgHold(id){const o=TGLIST.find(x=>x.id===id);if(!o)return;TGLIST=TGLIST.filter(x=>x.id!==id);TGHELD.push({...o,rem:0});await kvSet('tgheld',TGHELD);
-  await tgQueue(id,'accepted');drawTg();renderTgBtn();toast('បានទទួល '+id+' · ភ្ញៀវទទួលសារ «រួចម៉ោង '+o.pickup+'»',3500);syncNow()}
+  await tgQueue(id,'accepted');drawTg();renderTgBtn();toast('បានទទួល '+id+' · ភ្ញៀវទទួលសារ «រួចម៉ោង '+t12(o.pickup)+'»',3500);syncNow()}
 async function tgFromHeld(id){const o=TGHELD.find(x=>x.id===id);if(!o)return;if(!(await tgToCart(o)))return;TGHELD=TGHELD.filter(x=>x.id!==id);await kvSet('tgheld',TGHELD);
   if(o.paid){CART_TG.fix=+o.total;CART_TG.paid=1;closeM('mTg');renderTgBtn();await finishOrder('khqr',cartTotal(),0);return}
   renderCart();renderTgBtn();closeM('mTg')}
@@ -2977,13 +3076,13 @@ function payCfgLocal(){const raw=String(S.kqRaw||'').trim(),rawOk=raw&&emvOk(raw
 function payStat(){const el=$('payStat');if(!el)return;el.innerHTML=payCfgLocal()?'<span style="color:#2E7D32">✓ ភ្ញៀវ Telegram ត្រូវបង់តាម KHQR មុន · ហាងធ្វើពេលចុច «✓ លុយចូលហើយ»</span>':'<span style="color:#B81F15">⚠ មិនទាន់មាន KHQR (៣គ) → ភ្ញៀវ Telegram បង់ពេលមកយក</span>'}
 async function tgPayOk(id,btn){const o=TGLIST.find(x=>x.id===id);if(!o)return;
   if(!o.claim&&btn&&btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='ពិនិត្យ ABA ឃើញ '+fmt(o.total)+' ហើយ? ចុចម្តងទៀត';return}
-  if(pkMin(o)>15){TGLIST=TGLIST.filter(x=>x.id!==id);TGHELD.push({...o,rem:0,paid:1});await kvSet('tgheld',TGHELD);await tgQueue(id,'accepted');drawTg();renderTgBtn();toast('✓ បានទទួលប្រាក់ '+id+' · ធ្វើម៉ោង '+o.pickup,3500);syncNow();return}
+  if(pkMin(o)>15){TGLIST=TGLIST.filter(x=>x.id!==id);TGHELD.push({...o,rem:0,paid:1});await kvSet('tgheld',TGHELD);await tgQueue(id,'accepted');drawTg();renderTgBtn();toast('✓ បានទទួលប្រាក់ '+id+' · ធ្វើម៉ោង '+t12(o.pickup),3500);syncNow();return}
   if(!(await tgToCart(o)))return;TGLIST=TGLIST.filter(x=>x.id!==id);CART_TG.fix=+o.total;CART_TG.paid=1;closeM('mTg');renderTgBtn();await finishOrder('khqr',cartTotal(),0)}
 async function tgNoPay(id,btn){if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='ចុចម្តងទៀត · ប្រាប់ភ្ញៀវថាមិនឃើញលុយ';return}
   TGLIST=TGLIST.filter(x=>x.id!==id);await tgQueue(id,'nopay');drawTg();renderTgBtn();toast('បានប្រាប់ភ្ញៀវ '+id+' ថាមិនទាន់ឃើញប្រាក់ចូល',3500);syncNow()}
 async function tgNoShow(id,btn){if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='ចុចម្តងទៀត';return}
   TGHELD=TGHELD.filter(x=>x.id!==id);await kvSet('tgheld',TGHELD);await tgQueue(id,'cancelled');drawTg();renderTgBtn();syncNow()}
-async function tgRemind(){let ch=0;for(const o of TGHELD){if(!o.rem&&pkMin(o)<=5){o.rem=1;ch=1;beep();toast('⏰ '+o.id+' ត្រូវរួចម៉ោង '+o.pickup+' · '+(o.name||''),6000)}}if(ch)await kvSet('tgheld',TGHELD);renderTgBtn();if($('mTg').classList.contains('on'))drawTg()}
+async function tgRemind(){let ch=0;for(const o of TGHELD){if(!o.rem&&pkMin(o)<=5){o.rem=1;ch=1;beep();toast('⏰ '+o.id+' ត្រូវរួចម៉ោង '+t12(o.pickup)+' · '+(o.name||''),6000)}}if(ch)await kvSet('tgheld',TGHELD);renderTgBtn();if($('mTg').classList.contains('on'))drawTg()}
 /* dynamic KHQR (EMVCo · Bakong individual tag 29) */
 function tlv(t,v){v=String(v);return t+String(v.length).padStart(2,'0')+v}
 function crc16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
@@ -2996,7 +3095,7 @@ function emvParse(t){t=String(t||'').trim();const o=[];let i=0;while(i<t.length)
 function emvOk(t){t=String(t||'').trim();const a=emvParse(t);if(!a||!a.length||a[0][0]!=='00'||a[a.length-1][0]!=='63')return false;return crc16(t.slice(0,-4))===t.slice(-4).toUpperCase()}
 function emvGet(t,id){const a=emvParse(t)||[];const f=a.find(x=>x[0]===id);return f?f[1]:''}
 function kqBank(t){const a=emvParse(t)||[];for(const[id,v]of a){if(+id>=26&&+id<=51){const sub=emvParse(v)||[];const g=sub.find(x=>x[0]==='00');if(g)return g[1]}}return ''}
-function kqFromRaw(riel,now){now=now||Date.now();const raw=String(S.kqRaw).trim(),a=(emvParse(raw)||[]).filter(x=>x[0]!=='63'&&x[0]!=='54');const cur=emvGet(raw,'53')||'116',usdq=cur==='840';
+function kqFromRaw(riel,now,rw){now=now||Date.now();const raw=String(rw||S.kqRaw).trim(),a=(emvParse(raw)||[]).filter(x=>x[0]!=='63'&&x[0]!=='54');const cur=emvGet(raw,'53')||'116',usdq=cur==='840';
   const amt=usdq?(riel/(+S.rate||4100)).toFixed(2):String(Math.round(riel));const set=(id,v)=>{const f=a.find(x=>x[0]===id);if(f)f[1]=v;else a.push([id,v])};
   set('01','12');set('54',amt);if(!a.find(x=>x[0]==='53'))set('53','116');
   const s99=(emvParse(emvGet(raw,'99'))||[]).filter(x=>x[0]!=='00'&&x[0]!=='01');set('99',tlv('00',String(now))+tlv('01',String(now+10*60000))+s99.map(x=>tlv(x[0],x[1])).join(''));
@@ -3004,7 +3103,14 @@ function kqFromRaw(riel,now){now=now||Date.now();const raw=String(S.kqRaw).trim(
 function kqStatus(){const el=$('kqStat');if(!el)return;const t=$('sKqRaw').value.replace(/[\r\n]+/g,'').trim();
   if(!t){el.innerHTML='<span style="color:#8C6A5A">មិនទាន់មាន QR ធនាគារ (ប្រើ Bakong ID ខាងក្រោម ឬ QR លើតុ)</span>';return}
   if(emvOk(t)){const nm=emvGet(t,'59'),cur=emvGet(t,'53')==='840'?'USD $':'KHR ៛',bk=kqBank(t);el.innerHTML=`<span style="color:#2E7D32">✓ KHQR ត្រឹមត្រូវ</span> · <b>${esc(nm)}</b> · ${cur}${bk?' · '+esc(bk):''}<br><span style="color:#8C6A5A">App នឹងបង្កើត QR មានចំនួនលុយពី QR នេះ · សាកស្កេន ១០០៛ មុន</span>`}
-  else el.innerHTML='<span style="color:#B81F15">✕ មិនមែន KHQR (ឬអានខុស)</span> · <span style="color:#8C6A5A">នឹងបង្ហាញរូប QR ដើម · ភ្ញៀវវាយចំនួនលុយខ្លួនឯង</span>'}
+  else el.innerHTML='<span style="color:#B81F15">✕ មិនមែន KHQR (ឬអានខុស)</span> · <span style="color:#8C6A5A">នឹងបង្ហាញរូប QR ដើម · ភ្ញៀវវាយចំនួនលុយខ្លួនឯង</span>';kqStatus2()}
+function kqCurOf(t){return emvGet(t,'53')==='840'?'USD':'KHR'}
+function kqStatus2(){const el=$('kqStat2');if(!el)return;const t=$('sKqRaw2').value.replace(/[\r\n]+/g,'').trim(),t1=$('sKqRaw').value.replace(/[\r\n]+/g,'').trim();if(!t){el.innerHTML='';return}
+  if(!emvOk(t)){el.innerHTML='<span style="color:#B81F15">✕ មិនមែន KHQR (ឬអានខុស) · សូមបិទភ្ជាប់អក្សរ QR ឱ្យត្រឹមត្រូវ</span>';return}
+  const same=t1&&emvOk(t1)&&kqCurOf(t1)===kqCurOf(t);el.innerHTML=same?'<span style="color:#B81F15">⚠ QR ទី ២ ជារូបិយប័ណ្ណដូច QR ទី ១ · សូមប្រើ QR គណនីរូបិយប័ណ្ណផ្សេង</span>':`<span style="color:#2E7D32">✓ KHQR ត្រឹមត្រូវ</span> · <b>${esc(emvGet(t,'59'))}</b> · ${kqCurOf(t)==='USD'?'USD $':'KHR ៛'}`}
+async function kqImport2(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=url});
+  const c=document.createElement('canvas'),k=Math.min(1,700/Math.max(im.width||1,im.height||1));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let txt='';try{if('BarcodeDetector' in window){const r=await new BarcodeDetector({formats:['qr_code']}).detect(c);if(r&&r[0])txt=r[0].rawValue||''}}catch(e){}
+  if(txt){$('sKqRaw2').value=txt;toast('✓ អាន QR ទី ២ បាន')}else toast('អាន QR មិនបាន · សូមបិទភ្ជាប់អក្សរ QR ជំនួសវិញ',4000);kqStatus()}
 async function kqImport(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
   const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});
   const im=new Image();await new Promise(r=>{im.onload=r;im.onerror=r;im.src=url});
@@ -3013,11 +3119,87 @@ async function kqImport(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)
   if(txt){$('sKqRaw').value=txt;toast('✓ អាន QR បាន')}else toast('អានអក្សរ QR មិនបាន · រក្សារូបទុកបង្ហាញភ្ញៀវ (ឬបិទភ្ជាប់អក្សរ QR)');
   kqStatus();await kvSet('settings',S)}
 function kqClear(){$('sKqRaw').value='';S.kqRaw='';S.kqImg='';kqStatus();kvSet('settings',S)}
-function khqrShow(riel){const raw=String(S.kqRaw||'').trim(),rawOk=raw&&emvOk(raw),idOk=/^[^@\s]+@[^@\s]+$/.test(S.kqId||''),img=!rawOk&&S.kqImg;
+let QCUR='KHR';
+function kqRaws(){const o={};for(const t of [S.kqRaw,S.kqRaw2]){const r=String(t||'').trim();if(r&&emvOk(r)&&!o[kqCurOf(r)])o[kqCurOf(r)]=r}return o}
+function qSetCur(c){QCUR=c;khqrShow(QRIEL)}
+let QRIEL=0;
+function khqrShow(riel){QRIEL=riel;const R2=kqRaws(),both=!!(R2.KHR&&R2.USD)&&+S.kqOn;$('qCurSw').style.display=both?'':'none';if(!both)QCUR=R2.USD&&!R2.KHR?'USD':'KHR';$('qCurK').classList.toggle('on',QCUR==='KHR');$('qCurU').classList.toggle('on',QCUR==='USD');
+  const raw=String((both?R2[QCUR]:(R2.KHR||R2.USD))||S.kqRaw||'').trim(),rawOk=raw&&emvOk(raw),idOk=/^[^@\s]+@[^@\s]+$/.test(S.kqId||''),img=!rawOk&&S.kqImg;
   const on=+S.kqOn&&(rawOk||idOk||img);$('qDyn').style.display=on?'':'none';$('qHint').style.display=on?'none':'';$('qCv').style.display=img?'none':'';$('qImg').style.display=img?'':'none';if(!on)return;
   if(img){$('qImg').src=S.kqImg;window.__khqr='';$('qInfo').innerHTML=`QR ហាង · <b>ភ្ញៀវវាយចំនួន ${fmt(riel)}</b> (${usd(riel)})<br>ពិនិត្យសារប្រាក់ចូល មុនចុច «ប្រាក់ចូលហើយ»`;return}
-  try{const p=rawOk?kqFromRaw(riel):khqrPayload(riel);window.__khqr=p;drawQR($('qCv'),p);const usdq=rawOk?emvGet(raw,'53')==='840':S.kqCur==='USD',nm=rawOk?emvGet(raw,'59'):(S.kqName||'HANG KAFE');
-    $('qInfo').innerHTML=`<b>${esc(nm)}</b> · ${usdq?'$'+(riel/(+S.rate||4100)).toFixed(2):fmt(riel)}<br>QR មានចំនួនលុយស្រាប់ · សុពលភាព ១០ នាទី<br>ពិនិត្យសារប្រាក់ចូល មុនចុច «ប្រាក់ចូលហើយ»`}catch(e){$('qDyn').style.display='none';$('qHint').style.display='';toast('បង្កើត KHQR មិនបាន')}}
+  try{const p=rawOk?kqFromRaw(riel,0,raw):khqrPayload(riel);window.__khqr=p;drawQR($('qCv'),p);const usdq=rawOk?emvGet(raw,'53')==='840':S.kqCur==='USD',nm=rawOk?emvGet(raw,'59'):(S.kqName||'HANG KAFE');
+    QCUR=usdq?'USD':'KHR';$('qInfo').innerHTML=`<b>${esc(nm)}</b> · <b style="font-size:20px">${usdq?'$'+(riel/(+S.rate||4100)).toFixed(2):fmt(riel)}</b><br>QR មានចំនួនលុយស្រាប់ · សុពលភាព ១០ នាទី<br>ពិនិត្យសារប្រាក់ចូល មុនចុច «ប្រាក់ចូលហើយ»`+(both?'':'<br>ភ្ញៀវប្រើគណនី ៛ ឬ $ ក៏ស្កេនបាន')}catch(e){$('qDyn').style.display='none';$('qHint').style.display='';toast('បង្កើត KHQR មិនបាន')}}
+
+/* ================= 📥 Import ពី Excel (.xlsx) ================= */
+async function unzipXlsx(buf){const d=new DataView(buf),u8=new Uint8Array(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65600);i--)if(d.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('មិនមែនឯកសារ Excel (.xlsx)');const n=d.getUint16(e+10,true);let p=d.getUint32(e+16,true);const out={},td=new TextDecoder();
+  for(let k=0;k<n;k++){const m=d.getUint16(p+10,true),cs=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),lo=d.getUint32(p+42,true),name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!/\.(xml|rels)$/.test(name))continue;const ln=d.getUint16(lo+26,true),lx=d.getUint16(lo+28,true),raw=u8.subarray(lo+30+ln+lx,lo+30+ln+lx+cs);
+    out[name]=m===0?td.decode(raw):m===8?await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():'';}
+  return out}
+async function xlsxRead(file){const F=await unzipXlsx(await file.arrayBuffer()),P=t=>new DOMParser().parseFromString(t||'<x/>','application/xml'),T=(el,tag)=>[...el.getElementsByTagName(tag)];
+  const ss=T(P(F['xl/sharedStrings.xml']),'si').map(si=>T(si,'t').map(t=>t.textContent).join(''));
+  const rel={};T(P(F['xl/_rels/workbook.xml.rels']),'Relationship').forEach(r=>{rel[r.getAttribute('Id')]=r.getAttribute('Target')});
+  const out={};for(const sh of T(P(F['xl/workbook.xml']),'sheet')){let t=rel[sh.getAttribute('r:id')]||'';t=t.replace(/^\/?xl\//,'').replace(/^\//,'');const x=F['xl/'+t];if(!x)continue;
+    const rows=[];for(const r of T(P(x),'row')){const ri=(+r.getAttribute('r')||rows.length+1)-1,row=[];for(const c of T(r,'c')){const ref=c.getAttribute('r')||'',L=(ref.match(/^[A-Z]+/)||['A'])[0];let ci=0;for(const ch of L)ci=ci*26+ch.charCodeAt(0)-64;ci--;
+      const ty=c.getAttribute('t'),v=T(c,'v')[0];let val=ty==='s'?ss[+(v&&v.textContent)]:ty==='inlineStr'?T(c,'t').map(t=>t.textContent).join(''):v?v.textContent:'';
+      if(ty!=='s'&&ty!=='inlineStr'&&ty!=='str'&&ty!=='b'&&val!==''&&!isNaN(+val))val=+val;row[ci]=val}rows[ri]=row}
+    out[sh.getAttribute('name')]=rows}
+  return out}
+const IMP_SH={stock:'ស្តុក',rec:'រូបមន្ត',mem:'សមាជិក',sup:'អ្នកផ្គត់ផ្គង់'};
+const yesN=v=>/^(y|yes|1|true|បាទ|ចាស|✓)$/i.test(String(v??'').trim());
+const kn=v=>String(v??'').trim().replace(/\s+/g,' ').toLowerCase();
+async function impTemplate(){
+  const H=a=>a.map(v=>({v,s:4})),menu=(ALLMENU||MENU||[]),ing=id=>(STOCK.find(x=>x.id===id)||{}).name||'';
+  const rec=[];for(const m of menu)for(const r of (RECIPE[m.id]||[]))rec.push([m.id,m.name,ing(r.ing),r.amt]);for(const a of ADDONS)for(const r of (RECIPE['A:'+a.id]||[]))rec.push(['A:'+a.id,'+ '+a.name,ing(r.ing),r.amt]);
+  const how=[[{v:'HANG KAFE · ឯកសារ Import',s:4}],['១. កែ ឬបន្ថែមជួរក្នុងសន្លឹក «ស្តុក» «រូបមន្ត» «សមាជិក» «អ្នកផ្គត់ផ្គង់» (កុំប្តូរឈ្មោះសន្លឹក និងជួរក្បាល)'],['២. ថេប្លេត → ការកំណត់ ៤ → «⬆ Import ពី Excel» → មើលសង្ខេប → ✓ Import'],
+    ['ស្តុក ៖ ផ្គូផ្គងតាមឈ្មោះវត្ថុធាតុ · ឈ្មោះថ្មី = បន្ថែមថ្មី · «នៅសល់» ទុកទទេ = មិនប្តូរចំនួនក្នុងស្តុក'],['រូបមន្ត ៖ មួយជួរ = វត្ថុធាតុមួយក្នុង ១ កែវ (ទំហំតូច) · ម៉ឺនុយដែលមានក្នុងសន្លឹកនេះ នឹងជំនួសរូបមន្តចាស់ទាំងមូល'],
+    ['សមាជិក ៖ លេខទូរស័ព្ទ (0XX…) · «ត្រាបច្ចុប្បន្ន» ប្រើតែសមាជិកថ្មី (ឧ. ផ្ទេរពីកាតក្រដាស) · សមាជិកមានស្រាប់ ប្តូរតែឈ្មោះ'],['អ្នកផ្គត់ផ្គង់ ៖ ផ្គូផ្គងតាមឈ្មោះ'],['ម៉ឺនុយ ៖ កែក្នុង Google Sheet សន្លឹក «Menu» (ឬ គ្រប់គ្រង → ម៉ឺនុយ)'],[],[{v:'លេខម៉ឺនុយ (id) សម្រាប់សន្លឹករូបមន្ត',s:4}],...menu.map(m=>[m.id,m.name]),...ADDONS.map(a=>['A:'+a.id,'+ '+a.name+' (មុខបន្ថែម)'])];
+  const sheets=[{name:'របៀបប្រើ',cols:[16,90],rows:how,freeze:0},
+    {name:IMP_SH.stock,cols:[26,10,12,12,16,16,14,14],rows:[H(['វត្ថុធាតុ *','ឯកតា (g/ml/កែវ…)','នៅសល់','ជិតអស់ ≤','ថ្លៃទិញ ១ កញ្ចប់ (៛)','ក្នុង ១ កញ្ចប់ (ឯកតា)','តាមកម្រិតស្ករ (Y/N)','តាមទំហំកែវ (Y/N)']),...STOCK.map(x=>[x.name,x.unit,+x.qty||0,+x.low||0,+x.packPrice||'',+x.packSize||'',x.bySugar?'Y':'N',x.bySize===false?'N':'Y'])]},
+    {name:IMP_SH.rec,cols:[12,28,26,18],rows:[H(['លេខម៉ឺនុយ *','ឈ្មោះម៉ឺនុយ','វត្ថុធាតុ *','ចំនួនក្នុង ១ កែវ *']),...rec]},
+    {name:IMP_SH.mem,cols:[16,22,16],rows:[H(['ទូរស័ព្ទ *','ឈ្មោះ','ត្រាបច្ចុប្បន្ន']),...Object.values(CUST).sort((a,b)=>(b.cups||0)-(a.cups||0)).map(c=>[c.phone,c.name||'',+c.stamps||0])]},
+    {name:IMP_SH.sup,cols:[24,16,24,14,24,24],rows:[H(['ឈ្មោះ *','ទូរស័ព្ទ','ផ្គត់ផ្គង់អ្វី','បង់ក្នុង (ថ្ងៃ)','ធនាគារ / គណនី','ចំណាំ']),...FIN.sup.filter(x=>!x.del).map(x=>[x.name,x.phone||'',x.what||'',+x.terms||0,x.bank||'',x.note||''])]}];
+  const a=document.createElement('a');a.href=URL.createObjectURL(xlsxBlob(sheets));a.download=`HANG_KAFE_Import_${today()}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('⬇ បានទាញឯកសារ Excel · កែរួច Import វិញ',3500)}
+let IMP=null;
+async function impPick(inp){const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  try{if(typeof DecompressionStream==='undefined')throw new Error('Browser ចាស់ពេក · សូម Update Chrome');const W=await xlsxRead(f);if(+S.loyOn&&W[IMP_SH.mem])await pullCustomers();IMP=impPlan(W);impShow()}
+  catch(e){toast('អានឯកសារមិនបាន ៖ '+e.message,5000)}}
+function impRows(rows){return (rows||[]).slice(1).map((r,i)=>({r:r||[],n:i+2})).filter(x=>x.r.some(v=>String(v??'').trim()!==''))}
+function impPlan(W){const P={stock:[],rec:{},mem:[],sup:[],err:{stock:[],rec:[],mem:[],sup:[]},cnt:{stock:[0,0],rec:[0,0],mem:[0,0],sup:[0,0]},has:{}};
+  const num=v=>{if(v===''||v==null)return null;const x=+String(v).replace(/[,៛\s]/g,'');return isFinite(x)?x:NaN};
+  if(W[IMP_SH.stock]){P.has.stock=1;const seen={};for(const {r,n} of impRows(W[IMP_SH.stock])){const name=String(r[0]??'').trim();if(!name){P.err.stock.push(`ជួរ ${n} ៖ គ្មានឈ្មោះ`);continue}
+      if(seen[kn(name)]){P.err.stock.push(`ជួរ ${n} ៖ «${name}» ស្ទួន`);continue}seen[kn(name)]=1;const q=num(r[2]),lo=num(r[3]),pp=num(r[4]),ps=num(r[5]);
+      if([q,lo,pp,ps].some(x=>Number.isNaN(x))||[q,lo,pp,ps].some(x=>x!=null&&x<0)){P.err.stock.push(`ជួរ ${n} ៖ «${name}» លេខមិនត្រឹមត្រូវ`);continue}
+      const ex=STOCK.find(x=>kn(x.name)===kn(name)),it={ex:ex&&ex.id,name,unit:String(r[1]??'').trim(),q,lo,pp,ps,su:r[6]===undefined||r[6]===''?null:yesN(r[6]),sz:r[7]===undefined||r[7]===''?null:yesN(r[7])};
+      if(ex&&ex.name===name&&(!it.unit||it.unit===ex.unit)&&(q==null||q===+ex.qty)&&(lo==null||lo===+ex.low)&&(pp==null||pp===(+ex.packPrice||0)||(!pp&&!ex.packPrice))&&(ps==null||ps===(+ex.packSize||0)||(!ps&&!ex.packSize))&&(it.su==null||it.su===!!ex.bySugar)&&(it.sz==null||it.sz===(ex.bySize!==false))){P.stock.push({...it,same:1});continue}
+      P.stock.push(it);P.cnt.stock[ex?1:0]++}}
+  const ingBy=nm=>{const k=kn(nm);const x=P.stock.find(s=>kn(s.name)===k);if(x)return x.ex||('new:'+k);const s0=STOCK.find(s=>kn(s.name)===k);return s0?s0.id:null};
+  if(W[IMP_SH.rec]){P.has.rec=1;const menu=ALLMENU||MENU||[];for(const {r,n} of impRows(W[IMP_SH.rec])){let id=String(r[0]??'').trim();const mn=String(r[1]??'').trim();
+      if(!id||!(menu.some(m=>m.id===id)||(/^A:/.test(id)&&ADDONS.some(a=>'A:'+a.id===id)))){const m=menu.find(m=>kn(m.name)===kn(mn));if(m)id=m.id;else{P.err.rec.push(`ជួរ ${n} ៖ រកម៉ឺនុយ «${id||mn}» មិនឃើញ`);continue}}
+      const ing=ingBy(r[2]),amt=num(r[3]);if(!ing){P.err.rec.push(`ជួរ ${n} ៖ គ្មានវត្ថុធាតុ «${r[2]??''}» ក្នុងស្តុក`);continue}if(!(amt>0)){P.err.rec.push(`ជួរ ${n} ៖ ចំនួនមិនត្រឹមត្រូវ`);continue}
+      (P.rec[id]=P.rec[id]||[]).push({ing,amt})}
+    for(const id of Object.keys(P.rec)){const a=JSON.stringify((RECIPE[id]||[]).map(x=>[x.ing,+x.amt])),b2=JSON.stringify(P.rec[id].map(x=>[x.ing,+x.amt]));if(a===b2){delete P.rec[id];continue}P.cnt.rec[(RECIPE[id]||[]).length?1:0]++}}
+  if(W[IMP_SH.mem]){P.has.mem=1;const seen={};for(const {r,n} of impRows(W[IMP_SH.mem])){const ph=normPhone(r[0]);if(ph.length<9){P.err.mem.push(`ជួរ ${n} ៖ លេខទូរស័ព្ទ «${r[0]??''}» មិនត្រឹមត្រូវ`);continue}if(seen[ph])continue;seen[ph]=1;
+      const st=num(r[2]);if(Number.isNaN(st)||(st!=null&&(st<0||st>999))){P.err.mem.push(`ជួរ ${n} ៖ ត្រាមិនត្រឹមត្រូវ`);continue}const ex=!!CUST[ph];
+      if(ex&&String(r[1]??'').trim()===(CUST[ph].name||'')){continue}P.mem.push({ph,name:String(r[1]??'').trim(),st:ex?0:Math.round(st||0),ex});P.cnt.mem[ex?1:0]++}}
+  if(W[IMP_SH.sup]){P.has.sup=1;const seen={};for(const {r,n} of impRows(W[IMP_SH.sup])){const name=String(r[0]??'').trim();if(!name){P.err.sup.push(`ជួរ ${n} ៖ គ្មានឈ្មោះ`);continue}if(seen[kn(name)])continue;seen[kn(name)]=1;
+      const ex=FIN.sup.find(x=>!x.del&&kn(x.name)===kn(name));P.sup.push({ex:ex&&ex.id,name,phone:String(r[1]??'').trim(),what:String(r[2]??'').trim(),terms:Math.max(0,+num(r[3])||0),bank:String(r[4]??'').trim(),note:String(r[5]??'').trim()});P.cnt.sup[ex?1:0]++}}
+  return P}
+function impShow(){const P=IMP,L={stock:'📦 ស្តុក · វត្ថុធាតុ',rec:'🧪 រូបមន្ត (ម៉ឺនុយ)',mem:'⭐ សមាជិក',sup:'🚚 អ្នកផ្គត់ផ្គង់'};let any=0;
+  $('impSum').innerHTML=Object.keys(L).filter(k=>P.has[k]).map(k=>{const [nw,up]=P.cnt[k],e=P.err[k];any+=nw+up;return `<div class="ir"><b>${L[k]}</b><div>${nw||up?`<span class="ok">✓ ថ្មី ${nw} · កែប្រែ ${up}</span>`:'<span class="hint">គ្មានអ្វីប្តូរ</span>'}${k==='mem'&&nw?' <span class="hint">(ត្រាផ្ទេរ '+P.mem.filter(m=>!m.ex).reduce((a,m)=>a+m.st,0)+')</span>':''}</div>${e.length?`<div class="bad">⚠ រំលង ${e.length} ជួរ ៖ ${e.slice(0,4).map(esc).join(' · ')}${e.length>4?' …':''}</div>`:''}</div>`}).join('')||'<div class="ir">រកមិនឃើញសន្លឹក «ស្តុក» «រូបមន្ត» «សមាជិក» ឬ «អ្នកផ្គត់ផ្គង់» · សូមប្រើឯកសារពីប៊ូតុង «⬇ ទាញឯកសារ Excel»</div>';
+  $('impOk').disabled=!any;openM('mImp')}
+async function impApply(){const P=IMP;if(!P)return;$('impOk').disabled=true;const ts=Date.now(),idOf={};
+  for(const x of P.stock){if(x.same){idOf['new:'+kn(x.name)]=x.ex;continue}let s=x.ex&&STOCK.find(y=>y.id===x.ex);if(!s){s={id:'I'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase(),name:x.name,unit:x.unit||'g',qty:0,low:0,bySugar:false,bySize:true};STOCK.push(s)}idOf['new:'+kn(x.name)]=s.id;
+    s.name=x.name;if(x.unit)s.unit=x.unit;if(x.lo!=null)s.low=x.lo;if(x.pp!=null)s.packPrice=x.pp;if(x.ps!=null)s.packSize=x.ps;if(x.su!=null)s.bySugar=x.su;if(x.sz!=null)s.bySize=x.sz;
+    if(x.q!=null&&x.q!==+s.qty){s.qty=x.q;SLOG.push({ts,ing:s.id,name:s.name,type:'count',amt:x.q,after:x.q,synced:0,cost:0,note:'Import Excel'})}}
+  if(P.stock.some(x=>!x.same)){await saveStockKV();await kvSet('stocklog',SLOG)}
+  for(const [id,lines] of Object.entries(P.rec))RECIPE[id]=lines.map(l=>({ing:idOf[l.ing]||l.ing,amt:l.amt}));if(Object.keys(P.rec).length)await kvSet('recipes',RECIPE);
+  for(const m of P.mem){const c=CUST[m.ph];if(c){if(m.name){c.name=m.name;c.dirty=1;c.updatedAt=ts}}else{CUST[m.ph]={phone:m.ph,name:m.name,stamps:m.st,cups:0,free:0,spent:0,updatedAt:ts,dirty:1};if(m.st>0)LOYQ.push({id:'imp:'+m.ph,ph:m.ph,ds:m.st,dc:0,df:0,dsp:0,name:m.name,src:'import'})}}
+  if(P.mem.length){await kvSet('cust',CUST);await kvSet('loyq',LOYQ)}
+  for(const x of P.sup){let s=x.ex&&FIN.sup.find(y=>y.id===x.ex);if(!s){s={id:fid('S'),updatedAt:ts};FIN.sup.push(s)}Object.assign(s,{name:x.name,phone:x.phone,what:x.what,terms:x.terms,bank:x.bank,note:x.note,updatedAt:ts,dirty:1})}
+  if(P.sup.length)await finSave();
+  closeM('mImp');IMP=null;toast('✓ Import រួចរាល់ · កំពុង Sync ទៅ Google Sheet',4000);try{drawStock()}catch(e){}syncNow()}
 /* ---------- start ---------- */
 (async function init(){
   DB=await idb();
@@ -3031,7 +3213,7 @@ function khqrShow(riel){const raw=String(S.kqRaw||'').trim(),rawOk=raw&&emvOk(ra
   if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{});
   if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
   window.addEventListener('online',()=>{syncNow();pullMenu()}); window.addEventListener('offline',()=>updateSyncPill());
-  setInterval(()=>syncNow(),30000); setInterval(updateToday,60000);
+  setInterval(()=>syncNow(),30000); setInterval(updateToday,60000); setInterval(()=>{if(+S.loyOn)pullCustomers()},10*60000);
   setInterval(()=>{if(+S.tgOn)tgPoll()},15000); setInterval(tgRemind,20000); shiftInit();
   pullMenu(); syncNow();
   $('pIn').addEventListener('keydown',e=>{if(e.key==='Enter')pinOk()});

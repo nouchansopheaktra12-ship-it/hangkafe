@@ -51,7 +51,7 @@ async function load(){
 function render(d,now){
   if(!d||!d.today){$('w').innerHTML='<div class="err">មិនទាន់មានទិន្នន័យ<br>សូមបើក Tablet POS ដែលភ្ជាប់ Google Sheet (ទិន្នន័យផ្ញើមកដោយខ្លួនឯង)</div>';return}
   const age=(now||Date.now())-d.ts,t=new Date(d.ts);
-  $('upd').textContent='ទិន្នន័យពី Tablet · '+t.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit'})+' '+t.toTimeString().slice(0,5);
+  $('upd').textContent='ទិន្នន័យពី Tablet · '+t.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Phnom_Penh'})+' · '+t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Phnom_Penh'});
   const T=d.today,M=d.month||{},P=d.prev,mx=Math.max(1,...d.days.map(x=>x[1]));let h='';
   if(age>3*3600e3)h+=`<div class="warn">⚠ ទិន្នន័យចាស់ ${Math.round(age/3600e3)} ម៉ោង · Tablet ប្រហែលបិទ ឬគ្មាន Internet</div>`;
   h+=`<div class="c"><h3>💰 លក់ថ្ងៃនេះ · ${esc(T.date)}</h3><div class="big">${fmt(T.sales)} <small>${chg(T.sales,d.yday.sales)} ធៀបម្សិលមិញ</small></div>

@@ -45,7 +45,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 const API=new URLSearchParams(location.search).get('api')||'';const $=id=>document.getElementById(id);
 let LAST=[],AC=null,WL=null,FAIL=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Phnom_Penh'})}
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Phnom_Penh'})}
 function ding(){try{if(!AC)return;[0,.18].forEach((t,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=i?1318:988;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+.5);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+.55)})}catch(e){}}
 async function start(){$('tap').style.display='none';try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
   try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen()}catch(e){}
@@ -58,7 +58,7 @@ async function poll(){
     const fresh=(j.ready||[]).filter(n=>!LAST.includes(n));if(fresh.length&&LAST.length+fresh.length>0&&poll.done)ding();
     $('mk').innerHTML=(j.making||[]).map(n=>`<div class="n">${esc(n)}</div>`).join('')||'<div class="empty">—</div>';
     $('rd').innerHTML=(j.ready||[]).slice().reverse().map(n=>`<div class="n ${fresh.includes(n)?'new':''}">${esc(n)}</div>`).join('')||'<div class="empty">—</div>';
-    LAST=j.ready||[];poll.done=1;$('st').textContent='● '+new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Phnom_Penh'});
+    LAST=j.ready||[];poll.done=1;$('st').textContent='● '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true,timeZone:'Asia/Phnom_Penh'});
   }catch(e){FAIL++;$('st').textContent=FAIL>2?'⚠ ភ្ជាប់មិនបាន · កំពុងសាកម្តងទៀត…':''}
 }
 tick();setInterval(tick,10000);poll();setInterval(poll,5000);
