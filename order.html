@@ -54,7 +54,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .ln .p{color:var(--red);font-weight:700;font-size:14px;margin-top:2px}
 .st{display:flex;align-items:center;gap:8px}
 .st button{width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:17px}
-.promo{margin:6px 14px 0;padding:9px 12px;border-radius:12px;background:#DE2A1E;color:#fff;font-weight:700;text-align:center;font-size:15px}
+.promo{white-space:pre-line;margin:6px 14px 0;padding:9px 12px;border-radius:12px;background:#DE2A1E;color:#fff;font-weight:700;text-align:center;font-size:15px}
 .dsc{display:flex;justify-content:space-between;color:#2E7D32;font-weight:700;font-size:14px;margin:10px 0 0}
 .tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin:14px 0 4px}
 .note{color:var(--mut);font-size:12.5px;margin-bottom:12px}
@@ -88,7 +88,7 @@ async function load(){
 }
 function cats(){const a=[];(D.menu||[]).forEach(m=>{if(!a.includes(m.cat))a.push(m.cat)});return a}
 function render(){
-  $('shopName').textContent=D.shop||'ហាងកាហ្វេ HANG KAFE';$('promo').style.display=D.disc?'block':'none';if(D.disc)$('promo').textContent='🎁 កម្មង់តាម Telegram ទទួលបានការបញ្ចុះតម្លៃ '+dLabel()+(D.disc.to?' · រហូតដល់ '+D.disc.to:'');$('closed').style.display=D.open?'none':'block';
+  $('shopName').textContent=D.shop||'ហាងកាហ្វេ HANG KAFE';$('promo').style.display=D.disc||D.bogo?'block':'none';$('promo').textContent=[D.disc?'🎁 កម្មង់តាម Telegram ទទួលបានការបញ្ចុះតម្លៃ '+dLabel()+(D.disc.to?' · រហូតដល់ '+D.disc.to:''):'',D.bogo?'🎁 '+bLabel()+((D.bogo.cats||[]).length?' · '+D.bogo.cats.join(', '):'')+(D.bogo.to?' · រហូតដល់ '+D.bogo.to:''):''].filter(Boolean).join('\n');$('closed').style.display=D.open?'none':'block';
   const cs=cats();$('cats').innerHTML=[['','ទាំងអស់']].concat(cs.map(c=>[c,c])).map(([v,t])=>`<button class="chip ${CAT===v?'on':''}" onclick="setCat(${esc(JSON.stringify(v))})">${esc(t)}</button>`).join('');
   const groups=(CAT?[CAT]:cs).map(c=>[c,D.menu.filter(m=>m.cat===c)]);
   $('list').innerHTML=groups.map(([c,ms])=>(CAT?'':`<div class="sec">☕ ${esc(c)}</div>`)+'<div class="grid" style="padding-bottom:'+(CAT?120:6)+'px">'+ms.map(m=>{const q=CART.filter(l=>l.id===m.id).reduce((a,l)=>a+l.q,0);const from=m.sizes&&m.sizes.length?m.price+Math.min(...m.sizes.map(z=>z.p)):m.price;return `<button class="it" onclick="openItem('${esc(m.id)}')">${ph(m.id)}<span class="q" style="${q?'display:block':''}">${q}</span><div class="tx"><span class="nm">${esc(m.name)}</span>${m.name_en?`<span class="en">${esc(m.name_en)}</span>`:''}<span class="pr">${m.sizes&&m.sizes.length?'ចាប់ពី ':''}${riel(from)}</span></div><span class="add">+</span></button>`}).join('')+'</div>').join('')+(CAT?'':'<div style="height:120px"></div>');
@@ -101,7 +101,11 @@ function sub(){return CART.reduce((a,l)=>a+lineP(l)*l.q,0)}
 function t12(hm){const m=/^(\d{1,2}):(\d{2})/.exec(String(hm||''));if(!m)return String(hm||'');const h=+m[1]%24;return((h%12)||12)+':'+m[2]+(h<12?' AM':' PM')}
 function disc(){const c=D&&D.disc;if(!c||!(+c.amt>0))return 0;const s=sub(),n=CART.reduce((a,l)=>a+l.q,0);if(s<=0)return 0;const v=c.type==='pct'?Math.round(s*c.amt/100/100)*100:c.type==='order'?+c.amt:c.amt*n;return Math.max(0,Math.min(s,v))}
 function dLabel(){const c=D&&D.disc;if(!c)return'';return c.type==='pct'?c.amt+'%':riel(c.amt)+(c.type==='cup'?' ក្នុងមួយកែវ':' ក្នុងមួយកម្មង់')}
-function total(){return sub()-disc()}
+function bogo(){const b=D&&D.bogo;if(!b)return 0;const c=b.cats||[],u=[];for(const l of CART){const m=D.menu.find(x=>x.id===l.id);if(!m||(c.length&&!c.includes(m.cat)))continue;const z=m.sizes&&m.sizes.length?m.sizes[l.z]:null,base=m.price+(z?z.p:0);for(let k=0;k<l.q;k++)u.push(base)}
+  u.sort((a,b)=>b-a);let a=0;for(let i=1;i<u.length;i+=2)a+=b.type==='half'?Math.round(u[i]/2/100)*100:u[i];return Math.min(a,sub())}
+function bLabel(){const b=D&&D.bogo;return b?(b.type==='half'?'កែវទី ២ បញ្ចុះ 50%':'ទិញ ១ ថែម ១'):''}
+function dsc(){const g=bogo(),d=disc();return g>=d&&g?{a:g,l:bLabel()}:d?{a:d,l:'បញ្ចុះ Telegram '+dLabel()}:{a:0,l:''}}
+function total(){return sub()-dsc().a}
 function bar(){const n=CART.reduce((a,l)=>a+l.q,0);$('bar').style.display=n?'block':'none';$('barL').textContent='🛒 មើលកន្ត្រក ('+n+')';$('barR').textContent=riel(total())}
 function chips(arr,cur,fn){return '<div class="ops">'+arr.map((t,k)=>`<button class="chip ${k===cur?'on':''}" onclick="${fn}(${k})">${t}</button>`).join('')+'</div>'}
 function openItem(id){const m=D.menu.find(x=>x.id===id);if(!m)return;CUR={id,z:m.sizes&&m.sizes.length?0:-1,s:m.sugar?0:-1,i:m.ice?0:-1,q:1,a:[]};hap();drawItem();$('ov').classList.add('on')}
@@ -124,7 +128,7 @@ function drawCart(){
   const canSend=!!(TG&&TG.initData)&&D.open;
   $('sh').innerHTML=`<button class="x" onclick="closeSheet()" aria-label="បិទ">✕</button><div class="shb"><h2>🛒 កន្ត្រករបស់លោកអ្នក</h2>`+CART.map((l,k)=>{const m=D.menu.find(x=>x.id===l.id);return `<div class="ln">${ph(l.id)}<div class="d"><b>${esc(m.name)}</b><small>${esc(opt(l))}</small><div class="p">${riel(lineP(l)*l.q)}</div></div><div class="st"><button onclick="cq(${k},-1)">−</button><b>${l.q}</b><button onclick="cq(${k},1)">+</button></div></div>`}).join('')+
   '<div class="lab">⏰ តើលោកអ្នកចង់មកទទួលនៅម៉ោងប៉ុន្មាន?</div>'+'<div class="ops">'+[['now','🚶 ឥឡូវ (~១០ នាទី)']].concat((D.slots||[]).map(s=>[s,t12(s)])).map(([v,t])=>`<button class="chip ${PICK===v?'on':''}" onclick="setP('${v}')">${t}</button>`).join('')+'</div>'+
-  (disc()?`<div class="dsc"><span>🎁 បញ្ចុះ Telegram ${dLabel()}</span><span>−${riel(disc())}</span></div>`:'')+`<div class="tot"><span>សរុប</span><span>${riel(total())}</span></div><div class="note">${D.pay?'💳 សូមបង់ប្រាក់តាម KHQR ជាមុន (QR មានចំនួនប្រាក់ស្រាប់) · ហាងនឹងរៀបចំភេសជ្ជៈភ្លាមពេលទទួលបានប្រាក់':'💵 លោកអ្នកអាចបង់ប្រាក់ពេលមកទទួល (សាច់ប្រាក់ ឬ KHQR) · ហាងនឹងជម្រាបបញ្ជាក់ក្នុង Telegram'}</div>`+
+  (dsc().a?`<div class="dsc"><span>🎁 ${dsc().l}</span><span>−${riel(dsc().a)}</span></div>`:'')+`<div class="tot"><span>សរុប</span><span>${riel(total())}</span></div><div class="note">${D.pay?'💳 សូមបង់ប្រាក់តាម KHQR ជាមុន (QR មានចំនួនប្រាក់ស្រាប់) · ហាងនឹងរៀបចំភេសជ្ជៈភ្លាមពេលទទួលបានប្រាក់':'💵 លោកអ្នកអាចបង់ប្រាក់ពេលមកទទួល (សាច់ប្រាក់ ឬ KHQR) · ហាងនឹងជម្រាបបញ្ជាក់ក្នុង Telegram'}</div>`+
   `<button class="big c" id="sendBtn" ${canSend?'':'disabled'} onclick="send()">${!D.open?'🙏 សូមអភ័យទោស ហាងបិទការកម្មង់ពេលនេះ':canSend?(D.pay?'💳 សូមបញ្ជាក់កម្មង់ · ':'✅ សូមបញ្ជាក់កម្មង់ · ')+riel(total()):'សូមបើកពីក្នុង Bot Telegram ដើម្បីកម្មង់'}</button></div>`}
 function cq(k,d){CART[k].q+=d;if(CART[k].q<1)CART.splice(k,1);hap();drawCart();render();if(CART.length)$('ov').classList.add('on')}
 function setP(v){PICK=v;hap();drawCart()}
